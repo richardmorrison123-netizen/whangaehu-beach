@@ -1,8 +1,10 @@
 // ---- Scoring limits: change them here. Most are first guesses for the family to correct. ----
 const LIMITS={
- stop:{gust:34,surfSea:3.0,fishSea:2.5,swimSea:1.5,heavyRain:25},
+ stop:{gust:34,surfSea:3.0,beachSea:2.5,boatSea:2.5,swimSea:1.5,heavyRain:25},
  surf:{size:[[1.8001,3],[1.2,4],[.9,3],[.6,2],[.4,1]],longPeriod:11,shortPeriod:7,strong:2.0,windOk:5,onshoreBad:10,windBad:20},
- fish:{start:2,duskMinutes:65,wind:[15,20],sea:1.5},
+ // Boat fishing: 5 points (rated 10), less the off points below. Each point is 2 on the 1 to 10 scale.
+ fish:{wind:[10,15,20],gust:[15,20,25],sea:[1,1.5,2],off:[1,2,3],hours:[2,4],shortOff:[2,1]},
+ beach:{start:2,duskMinutes:65,wind:[15,20],sea:1.5},
  swim:{sea:[.5,1],seaOff:[1,2],wind:[1e9,15],windOff:[0,1],period:12,cold:16},
  dive:{sea:[.5,1],seaOff:[1,3],wind:[10,15],windOff:[1,2],period:12},
  camp:{gust:[21,27],gustOff:[1,3],rain:[2,10],rainOff:[1,2],coldNight:10}};
@@ -59,7 +61,7 @@ function combine(wx,src,m,sst,when){
 const shore=(k,d)=>{if(k<=LIMITS.surf.windOk)return'light';let x=Math.abs(d-285);x=Math.min(x,360-x);return x<=60?'offshore':x<=115?'cross-shore':'onshore'};
 // Points run 0 to 5 inside the rules. The app shows 1 to 10; a warning (thunder, big sea, strong gusts) rates 1.
 const rating=x=>x.s==null?null:x.stop?1:Math.max(1,Math.round(x.s*2));
-const steps=(v,l,o)=>v>l[1]?o[1]:v>l[0]?o[0]:0;
+const steps=(v,l,o)=>{let p=0;l.forEach((x,i)=>{if(v>x)p=o[i]});return p};
 const clamp=x=>Math.max(0,Math.min(5,x));
 function world(fc,EX){
  const by={};fc.rows.forEach(r=>by[r.t]=r);
@@ -76,25 +78,28 @@ function world(fc,EX){
    if(base){if(c.per>=L.longPeriod)s++;if(c.per<L.shortPeriod)s--;if(c.sdir<78.75||c.sdir>191.25)s-=2;
     s-=c.wind>L.windBad||(k==='onshore'&&c.wind>L.onshoreBad)?2:k==='cross-shore'||k==='onshore'?1:0}
    return{s:clamp(s),stop,why:`${m1(c.swell)} swell from the ${dn(c.sdir)} at ${Math.round(c.per)} s, ${k==='light'?'light wind':kn(c.wind)+' '+k+' wind'}${c.sea>L.strong?`. ${m1(c.sea)} sea offshore`:''}`}},
-  fish(c,hi,d){const L=LIMITS.fish;const stop=stopAll(c)||(c.sea>=LIMITS.stop.fishSea?`${m1(c.sea)} sea offshore`:null),dusk=Math.min(Math.abs(hi-d.sr),Math.abs(hi-d.ss))<=L.duskMinutes*6e4;
+  fish(c,hrs){const L=LIMITS.fish;
+   const wind=Math.max(steps(c.wind,L.wind,L.off),steps(c.gust,L.gust,L.off)),short=hrs<L.hours[0]-.01?L.shortOff[0]:hrs<L.hours[1]-.01?L.shortOff[1]:0;
+   return{s:clamp(5-wind-steps(c.sea,L.sea,L.off)-short),stop:stopAll(c)||(c.sea>=LIMITS.stop.boatSea?`${m1(c.sea)} sea offshore`:null),why:`${m1(c.sea)} sea, ${kn(c.wind)} wind from the ${dn(c.wdir)}, gusts to ${kn(c.gust)}${c.est?' (estimate)':''}`}},
+  beach(c,hi,d){const L=LIMITS.beach;const stop=stopAll(c)||(c.sea>=LIMITS.stop.beachSea?`${m1(c.sea)} sea offshore`:null),dusk=Math.min(Math.abs(hi-d.sr),Math.abs(hi-d.ss))<=L.duskMinutes*6e4;
    return{s:clamp(L.start+(dusk?1:0)+d.moon.pts-steps(c.wind,L.wind,[1,2])-(c.sea>L.sea?1:0)),stop,why:`High tide at ${tm(hi)}${dusk?(Math.abs(hi-d.sr)<Math.abs(hi-d.ss)?', near dawn':', near dusk'):''}. ${m1(c.sea)} sea, ${kn(c.wind)} wind${d.moon.pts?', near new moon':''}`}},
   water(a,c,t,d){const L=LIMITS[a],r=wet(t),stop=stopAll(c)||(c.sea>LIMITS.stop.swimSea?`${m1(c.sea)} sea offshore`:r?'Heavy rain in the last 3 days':null);
    return{s:clamp(5-steps(c.sea,L.sea,L.seaOff)-steps(c.wind,L.wind,L.windOff)-(c.per>=L.period?1:0)-(a==='swim'&&c.sst!=null&&c.sst<L.cold?1:0)),stop,why:`${m1(c.sea)} sea, ${kn(c.wind)} wind${c.sst!=null?', water '+Math.round(c.sst)+'°':''}${r==null?'. Recent rain not checked':''}`}},
   camp(a,b,d){const c=cond(a,b);if(!c)return null;const L=LIMITS.camp,rain=vals('rain',a,b).reduce((x,y)=>x+y,0),n=min(vals('temp',d.ss,d.sr+D));
    return{s:clamp(5-steps(c.gust,L.gust,L.gustOff)-steps(rain,L.rain,L.rainOff)-(n!=null&&n<L.coldNight?1:0)),stop:stopAll(c),why:`Gusts to ${kn(c.gust)}, ${rain<.2?'dry':Math.round(rain*10)/10+' mm rain'}${n!=null?', night low '+Math.round(n)+'°':''}`}}};
  function day(t0,N){
-  const d={t0,...sun(t0),moon:moon(t0),a:{},w:{surf:[],fish:[]}},put=(a,l)=>{const left=l.filter(q=>q.y>N+15*6e4),pool=left.length?left:l;const v=q=>q.s==null?-2:q.stop?-1:q.s,mid=q=>{const m=(q.x+q.y)/2;return m>d.sr&&m<d.ss?.1:0};d.a[a]=pool.length?{...pool.reduce((p,q)=>v(q)+mid(q)>v(p)+mid(p)?q:p),over:!left.length}:{s:null,none:1}};
+  const d={t0,...sun(t0),moon:moon(t0),a:{},w:{surf:[],fish:[],beach:[]}},put=(a,l)=>{const left=l.filter(q=>q.y>N+15*6e4),pool=left.length?left:l;const v=q=>q.s==null?-2:q.stop?-1:q.s,mid=q=>{const m=(q.x+q.y)/2;return(m>d.sr&&m<d.ss?.1:0)+(q.hrs||0)*10};d.a[a]=pool.length?{...pool.reduce((p,q)=>v(q)+mid(q)>v(p)+mid(p)?q:p),over:!left.length}:{s:null,none:1}};
   const sf=[],fi=[];EX.forEach((e,i)=>{const p=EX[i-1];if(e.t<t0-D||e.t>t0+2*D||!p||!e.k)return;
    const m=(e.t+p.t)/2;if(m-H>=d.sr-6e4&&m+H<=d.ss+6e4){d.w.surf.push([m-H,m+H]);const c=cond(m-H,m+H);sf.push({x:m-H,y:m+H,s:null,...(c&&S.surf(c))})}
-   if(e.t>=t0&&e.t<t0+D){const x=e.t-2*H,y=e.t+H,c=cond(x,y);d.w.fish.push([x,y]);fi.push({x,y,s:null,...(c&&S.fish(c,e.t,d))})}});
-  put('surf',sf);put('fish',fi);
+   if(e.t>=t0&&e.t<t0+D){const x=e.t-2*H,y=e.t+H,c=cond(x,y);d.w.beach.push([x,y]);fi.push({x,y,s:null,...(c&&S.beach(c,e.t,d))})}});
+  put('surf',sf);put('beach',fi);
   for(const a of['swim','dive']){const hrs=[];for(let t=t0+8*H;t<Math.min(t0+19*H,d.ss-H/2);t+=H){const c=cond(t,t+H/3);hrs.push({x:t,y:t+H,s:null,...(c&&S.water(a,c,t,d))})}
    const left=hrs.filter(q=>q.y>N+15*6e4),pool=left.length?left:hrs,v=q=>q.s==null?-2:q.stop?-1:q.s,b=max(pool.map(v));let run=[],best=[];pool.forEach(q=>{if(v(q)===b){run.push(q);if(run.length>best.length)best=run}else run=[]});
    const m=best[best.length>>1];d.a[a]={...m,x:best[0].x,y:best.at(-1).y,over:!left.length}}
   d.a.camp={x:t0,y:t0+D,s:null,...(S.camp(Math.max(t0,Math.min(N,t0+18*H)),t0+D+5*H,d)||S.camp(Math.max(t0,Math.min(N,t0+18*H)),t0+D-H,d))};
-  // Boat launch: the window and the forecast in it. No colour or verdict: the family decides at the beach.
-  const lw=EX.filter(e=>!e.k&&e.t>t0-3*H&&e.t<t0+D+3*H).map(e=>[Math.max(e.t-2*H,t0+8*H),Math.min(e.t+2*H,t0+18*H)]).filter(x=>x[1]>x[0]);
-  d.boat=lw.map(([x,y])=>({x,y,hrs:(y-x)/H,c:cond(x,y)}));
+  // Boat fishing: 2 h either side of low tide, 8 am to 6 pm. A rating only, the family decides at the beach.
+  const lw=EX.filter(e=>!e.k&&e.t>t0-3*H&&e.t<t0+D+3*H).map(e=>[Math.max(e.t-2*H,t0+8*H),Math.min(e.t+2*H,t0+18*H)]).filter(x=>x[1]-x[0]>=H/4);
+  d.w.fish=lw;put('fish',lw.map(([x,y])=>{const c=cond(x,y),hrs=(y-x)/H;return{x,y,hrs,c,s:null,...(c&&S.fish(c,hrs))}}));
   const r=(k,f=k)=>{const a=vals(k,t0,t0+D-H),b=vals(f,t0,t0+D-H);return a.length>=12?[min(b),max(a)]:null};
   d.v={sea:r('sea','seaLo'),wind:r('wind'),gust:r('gust'),temp:r('temp'),uv:by[t0+13*H]?.uv==null?null:max(vals('uv',t0,t0+D)),sst:max(vals('sst',t0+12*H,t0+13*H)),rain:r('rain')?vals('rain',t0,t0+D-H).reduce((x,y)=>x+y,0):null,code:max(vals('code',t0+8*H,t0+18*H)),noon:by[t0+13*H]};
   return d}
