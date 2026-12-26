@@ -53,17 +53,18 @@ dt{color:var(--soft);font-size:14px}dd{margin:0}dd .n{font-size:27px;display:blo
 details{margin:32px 0 48px;border-top:2px solid var(--ink)}summary{cursor:pointer;padding:14px 0;font:700 23px "Barlow Condensed",sans-serif}
 details li{margin-bottom:8px}ul{padding-left:20px;margin:6px 0}
 a{color:inherit}
-.beach{border:0}.st{grid-column:2/-1;grid-template-columns:repeat(4,auto);gap:8px;margin:6px 0 0}.st .n{font-size:22px;text-align:left}</style></head><body>
+.beach{border:0}.k{color:var(--soft);font-size:15px;margin:14px 0 0}.st{grid-column:2/-1;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:8px;margin:6px 0 0}.st .n{font-size:22px;text-align:left}</style></head><body>
 <header><div class="w"><div class="top"><span>Whangaehu Beach</span><span id="src" role="status">Loading forecast</span></div>
 <h1 id="head">Today</h1><p id="when"></p><dl id="rates" aria-label="Ratings out of 10"></dl><p id="why"></p></div>
 <svg id="scene" role="img"></svg></header>
 <div class="sea"><div id="days" role="group" aria-label="Choose a day"></div></div>
 <main class="w" id="main">
 <section><h2 id="sh">Ratings</h2><div id="acts"></div>
+<p class="k">“Waves at sea” is the forecast height in open water about 13 km out, not the size of the waves breaking on the beach. “Offshore” wind blows from the land out to sea.</p>
 <p class="safe">These are a guide, not a safety clearance. Check for MetService warnings, which this app cannot see, and look at the water before anyone goes in or launches. Dive with a buddy, one up and one down.</p></section>
 <section><h2 id="ch">Conditions</h2><dl id="cond"></dl></section>
 <section><h2>Boat fishing and surf ahead</h2><div id="mirror" class="m"></div></section>
-<section><h2>Sea and wind ahead</h2><div class="two"><div><h3>Highest sea offshore, m</h3><svg class="c" id="cs" role="img" aria-label="Highest sea by day"></svg></div><div><h3>Highest wind, with gusts above, knots</h3><svg class="c" id="cw" role="img" aria-label="Wind and gusts by day"></svg></div></div></section>
+<section><h2>Sea and wind ahead</h2><div class="two"><div><h3>Highest waves at sea, m</h3><svg class="c" id="cs" role="img" aria-label="Highest sea by day"></svg></div><div><h3>Highest wind, with gusts above, knots</h3><svg class="c" id="cw" role="img" aria-label="Wind and gusts by day"></svg></div></div></section>
 <details><summary>How the ratings work</summary>
 <p>Each rating runs from 1 to 10 and covers the best window of the day for that activity. The app does not pick for you.</p>
 <p><b>From your charts</b></p><ul>
