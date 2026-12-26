@@ -11,7 +11,7 @@
 --sky:light-dark(#ffc93c,#12343f);--night:light-dark(#f2a62b,#0a222b);
 --sea:light-dark(#00707c,#005a66);--deep:light-dark(#004e59,#003e48);
 --bg:light-dark(#ffffff,#07191f);--ink:light-dark(#0b2a31,#eef7f5);--soft:light-dark(#4a6268,#a3bcc0);--line:light-dark(#d5dfe0,#21414a);
---red:light-dark(#c4162f,#ff6b78);--fish:light-dark(#00707c,#4cc3cb);--surf:var(--red);--swim:light-dark(#1f55c0,#8fb4ff);--dive:light-dark(#5b3a9e,#c3a6ff);--camp:light-dark(#7a4310,#e3b27c);--beach:light-dark(#47585d,#b4c4c8);--track:light-dark(#e3eaea,#1a3942)}
+--red:light-dark(#c4162f,#ff6b78);--fish:light-dark(#00707c,#4cc3cb);--track:light-dark(#e3eaea,#1a3942)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
@@ -21,11 +21,13 @@ header{background:var(--sky);padding-top:14px}
 .top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;font-weight:600;line-height:1.25}.top small{display:block;font-size:14px;margin-top:3px}
 #when{margin:2px 0 0;font-weight:600}
 h1{font-size:clamp(38px,10vw,56px);margin-top:16px}
-#rates{grid-template-columns:repeat(6,auto);justify-content:space-between;gap:4px;margin:10px 0 0;max-width:620px}#rates dt{color:var(--ink);font-weight:600;font-size:14px}#rates dd{font:700 34px/1 "Barlow Condensed","Arial Narrow",sans-serif}
+#rates{grid-template-columns:repeat(6,auto);justify-content:space-between;gap:4px;margin:10px 0 0;max-width:620px}#rates dt{color:var(--ink);font-weight:600;font-size:14px}#rates dd{font:700 30px/1 "Barlow Condensed","Arial Narrow",sans-serif}
 #why{margin:10px 0 0;max-width:38em;font-size:17px}
 #scene{display:block;width:100%;height:470px;margin-top:6px;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:crosshair}#scene:focus-visible{outline:3px solid var(--red);outline-offset:-3px}#read{margin:8px 0 0;font-size:clamp(12.5px,3.55vw,15px);min-height:1.5em;white-space:nowrap}
 #scene text{font:600 13px Barlow,system-ui,sans-serif;fill:var(--ink)}
-#scene .t{fill:#fff}#scene .v{fill:var(--bg)}
+#scene .t{fill:#fff}#scene .v{fill:var(--t,var(--ink))}#scene .w{fill:var(--c);stroke:var(--e)}
+.q-g{--c:#1a7f38;--t:#fff;--e:#1a7f38}.q-b{--c:#1f62c9;--t:#fff;--e:#1f62c9}.q-y{--c:#ffe03a;--t:#0b2a31;--e:#8a6d00}.q-r{--c:#cf1c35;--t:#fff;--e:#cf1c35}.q-n{--c:var(--track);--t:var(--ink);--e:var(--soft)}
+.q{display:inline-block;min-width:1.45em;padding:0 .25em;border-radius:.25em;background:var(--c);color:var(--t);box-shadow:inset 0 0 0 1px var(--e);text-align:center}#rates .q{min-width:1.3em;padding:.06em .15em;margin-top:3px}#days .q{line-height:1.3;margin-top:2px}
 #days{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x proximity;padding:12px 18px 0;max-width:1000px;margin:auto;scrollbar-width:none}
 #days button{flex:none;scroll-snap-align:center;width:74px;min-height:76px;border:0;border-radius:10px;background:var(--night);color:var(--ink);font:600 14px/1.25 Barlow,system-ui,sans-serif;padding:8px 4px;cursor:pointer}
 #days button b{display:block;font:700 24px/1.1 "Barlow Condensed",sans-serif}
@@ -36,7 +38,7 @@ h2{font-size:32px;margin-bottom:6px}
 .a h3{line-height:1}.beach h3{font-size:19px;font-weight:600}.beach .n{font-size:22px}
 .a{display:grid;grid-template-columns:76px 1fr auto;gap:2px 12px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
 .a h3{font-size:24px}.a .n{font-size:28px;min-width:28px;text-align:right}
-.p{display:grid;grid-template-columns:repeat(10,1fr);gap:3px}.p i{height:14px;border-radius:3px;background:var(--track)}i.s{background:var(--red)!important}i.f{background:var(--fish)!important}.p i.on{background:var(--c)}
+.p{display:grid;grid-template-columns:repeat(10,1fr);gap:3px}.p i{height:14px;border-radius:3px;background:var(--track)}.p i.on,.m div i{background:var(--c);box-shadow:inset 0 0 0 1px var(--e)}
 .a p{grid-column:2/-1;margin:2px 0 0;color:var(--soft);font-size:15px}.a p b{color:var(--ink);font-weight:600}.a p .r{color:var(--red)}
 dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:18px 20px;margin:14px 0 0}
 dt{color:var(--soft);font-size:14px}dd{margin:0}dd .n{font-size:27px;display:block}dd small{font-size:14px;color:var(--soft)}
@@ -65,7 +67,7 @@ a{color:inherit}
 <section><h2>Swell and wind ahead</h2><div class="two"><div><h3 id="hs">Highest swell</h3><svg class="c" id="cs" role="img" aria-label="Highest swell by day"></svg></div><div><h3 id="hw">Highest wind</h3><svg class="c" id="cw" role="img" aria-label="Wind and gusts by day"></svg></div></div></section>
 <section id="info"><h2>More information</h2>
 <details><summary>Safety</summary><p>These are a guide, not a safety clearance. Check for MetService warnings, which this app cannot see, and look at the water before anyone goes in or launches. Dive with a buddy, one up and one down.</p></details>
-<details><summary>How the ratings work</summary><p>Each rating runs from 1 to 10 and covers the best window of the day for that activity. The app does not pick for you. The limits in these sections are in metres and knots.</p></details>
+<details><summary>How the ratings work</summary><p>Each rating runs from 1 to 10 and covers the best window of the day for that activity. The app does not pick for you. Green is 8 to 10, blue is 6 or 7, yellow is 4 or 5 and red is 1 to 3. The limits in these sections are in metres and knots.</p></details>
 <details><summary>Surf</summary><ul><li>Best around half tide on the incoming, with an east or south swell. The app uses 1 hour either side.</li><li>1.2 to 1.8 m of swell rates highest, and a period of 11 seconds or more adds to it.</li><li>A period under 7 seconds, wind that is not offshore, or swell from elsewhere brings it down.</li></ul></details>
 <details><summary>Boat</summary><ul><li>Fishing from the boat, 2 hours either side of low tide, between 8 am and 6 pm, for launching off the beach.</li><li>Starts at 10. It drops by 2, 4 or 6 as wind passes 10, 15 and 20 knots or gusts pass 15, 20 and 25, and again as swell passes 1.0, 1.5 and 2.0 m.</li><li>A window under 4 hours takes off 2, and under 2 hours takes off 4. If there are two windows, the longer one is rated.</li><li>The launch call is yours.</li></ul></details>
 <details><summary>Swim</summary><ul><li>Starts at 10.</li><li>Air under 22, 19 or 16° takes off 1, 2 or 4. So does sea temperature under 19, 17 or 15°, and wind above 10, 15 or 20 knots.</li><li>Swell above 0.5 m takes off 2, and above 1.0 m takes off 4.</li></ul></details>
@@ -209,19 +211,21 @@ const T0=()=>Math.floor(now()/D)*D;
 function build(){const w=world(fc,EX),N=now(),t0=T0();DAYS=[];for(let i=0;i<10;i++){const d=w.day(t0+i*D,N);if(d.w.beach.length&&(i<7||A.some(a=>d.a[a].s!=null)))DAYS.push(d)}sel=Math.min(sel,Math.max(0,DAYS.length-1))}
 const nameOf=d=>{const n=Math.round((d.t0-T0())/D);return n===0?'Today':n===1?'Tomorrow':fmt(d.t0,{weekday:'long'})};
 const num=x=>rating(x)??'–';
+// Rating colours: 8 to 10 green, 6 and 7 blue, 4 and 5 yellow, 1 to 3 red.
+const tier=n=>n==null?'q-n':n>7?'q-g':n>5?'q-b':n>3?'q-y':'q-r',chip=x=>`<span class="q ${tier(rating(x))}">${num(x)}</span>`;
 const known=d=>A.some(a=>d.a[a].s!=null);
 function draw(){
  const d=DAYS[sel];if(!d){$('head').textContent='No tides stored';$('main').hidden=true;return}
  const nm=nameOf(d),age=(now()-fc.at)/D,near=Math.round((d.t0-T0())/D)<2;
  $('src').textContent=isLive?'Live, updated '+tm(fc.at):'Not live: forecast from '+(age<1&&Math.floor(fc.at/D)*D===T0()?'':fmt(fc.at,{day:'numeric',month:'short'})+', ')+tm(fc.at);
  $('head').textContent=nm;$('when').textContent=fmt(d.t0,near?{weekday:'long',day:'numeric',month:'long'}:{day:'numeric',month:'long'})+'. Ratings out of 10.';
- $('rates').innerHTML=['surf','fish','beach','swim','dive','camp'].map(a=>`<div><dt>${NAME[a]}</dt><dd>${num(d.a[a])}</dd></div>`).join('');
- $('days').innerHTML=DAYS.map((x,i)=>{const q=!known(x)?'Tides only':`Surf ${num(x.a.surf)}<br>Boat ${num(x.a.fish)}`;return`<button id="d${i}" aria-pressed="${i===sel}">${i===0?'Today':fmt(x.t0,{weekday:'short'})}<b>${fmt(x.t0,{day:'numeric'})}</b>${q}</button>`}).join('');
+ $('rates').innerHTML=['surf','fish','beach','swim','dive','camp'].map(a=>`<div><dt>${NAME[a]}</dt><dd>${chip(d.a[a])}</dd></div>`).join('');
+ $('days').innerHTML=DAYS.map((x,i)=>{const q=!known(x)?'Tides only':`Surf ${chip(x.a.surf)}<br>Boat ${chip(x.a.fish)}`;return`<button id="d${i}" aria-pressed="${i===sel}">${i===0?'Today':fmt(x.t0,{weekday:'short'})}<b>${fmt(x.t0,{day:'numeric'})}</b>${q}</button>`}).join('');
  $('sh').textContent=near?nm+'’s ratings':nm+' ratings';
  $('acts').innerHTML=A.map(a=>{const x=d.a[a],n=rating(x),why=x.none?a==='fish'?'No low tide window between 8 am and 6 pm':'No daylight window at the right tide':x.s==null?'No rating: a needed forecast is missing':x.why,st=x.stats?`<dl class="st">${x.stats.map(q=>`<div><dt>${q[0]}</dt><dd class="n">${q[1]}</dd></div>`).join('')}</dl>`:'',
   // A warning that repeats the start of the reason is shown once
   dup=x.stop&&why.startsWith(x.stop),rest=dup?why.slice(x.stop.length):why;
-  return`<div class="a ${a}" style="--c:${COL(a)}"><h3>${NAME[a]}</h3><div class="p" role="img" aria-label="${n==null?'No rating':n+' out of 10'}">${[...Array(10).keys()].map(i=>`<i class="${n!=null&&i<n?'on':''}"></i>`).join('')}</div><span class="n">${n??'–'}</span><p>${x.none?'':`<b>${a==='camp'?'Through the night':span(x.x,x.y)}</b>${x.over?' (passed)':''}${a==='fish'?`, ${+x.hrs.toFixed(1)} h around low tide`:''}. `}${x.stop?`<b class="r">${esc(x.stop)}</b>${dup?'':'. '}`:''}${rest?esc(rest)+'.':''}${a==='dive'?' Visibility not known: check at the beach.':a==='fish'?` Launch call is yours.${d.w.fish.length>1?' Also a low tide window '+d.w.fish.filter(w=>w[0]!==x.x).map(w=>span(...w)).join(', ')+'.':''}`:''}</p>${st}</div>`}).join('');
+  return`<div class="a ${a} ${tier(n)}"><h3>${NAME[a]}</h3><div class="p" role="img" aria-label="${n==null?'No rating':n+' out of 10'}">${[...Array(10).keys()].map(i=>`<i class="${n!=null&&i<n?'on':''}"></i>`).join('')}</div><span class="n">${chip(x)}</span><p>${x.none?'':`<b>${a==='camp'?'Through the night':span(x.x,x.y)}</b>${x.over?' (passed)':''}${a==='fish'?`, ${+x.hrs.toFixed(1)} h around low tide`:''}. `}${x.stop?`<b class="r">${esc(x.stop)}</b>${dup?'':'. '}`:''}${rest?esc(rest)+'.':''}${a==='dive'?' Visibility not known: check at the beach.':a==='fish'?` Launch call is yours.${d.w.fish.length>1?' Also a low tide window '+d.w.fish.filter(w=>w[0]!==x.x).map(w=>span(...w)).join(', ')+'.':''}`:''}</p>${st}</div>`}).join('');
  const v=d.v,R=(p,u,f=Math.round)=>p?(f(p[0])===f(p[1])?f(p[0]):f(p[0])+' to '+f(p[1]))+u:'No forecast',ex=EX.filter(e=>e.t>=d.t0&&e.t<d.t0+D),c=v.noon||{},est=fc.gustEst?' (estimate)':'';
  const wx=x=>x==null?'':x>=95?'Thunderstorms':x>=80?'Showers':x>=61?'Rain':x>=51?'Drizzle or light rain':x>=45?'Fog':x>=3?'Cloudy':x>=1?'Part cloud':'Fine';
  const row=(t,n,s)=>`<div><dt>${t}</dt><dd><span class="n">${n}</span><small>${s}</small></dd></div>`,tide=k=>row(k?'High tide':'Low tide',ex.filter(e=>e.k===k).map(e=>tm(e.t)).join('<br>'),ex.filter(e=>e.k===k).map(e=>m1(e.h)).join(' and '));
@@ -234,14 +238,13 @@ function draw(){
  +row('UV index',v.uv==null?'No forecast':Math.round(v.uv),v.uv==null?'':v.uv>=3?'cover up, sunscreen on':'low')
  +row('Water',v.sst==null?'No forecast':Math.round(v.sst)+'°','at the surface')
  +row('Sun',tm(d.sr),'sets '+tm(d.ss))+row('Moon',d.moon.name,Math.round((1-Math.cos(2*Math.PI*d.moon.p))*50)+'% lit');
- const F=DAYS.filter(known),bar=(x,a)=>{const q=rating(x.a[a]);return q==null?'<span>No rating</span>':a==='surf'?`<i class="s" style="width:${q*8.5}%"></i><span>${q}</span>`:`<span>${q}</span><i class="f" style="width:${q*8.5}%"></i>`};
+ const F=DAYS.filter(known),bar=(x,a)=>{const q=rating(x.a[a]);return q==null?'<span>No rating</span>':a==='surf'?`<i class="${tier(q)}" style="width:${q*8.5}%"></i><span>${q}</span>`:`<span>${q}</span><i class="${tier(q)}" style="width:${q*8.5}%"></i>`};
  $('mirror').innerHTML='<strong>Boat</strong><span></span><strong>Surf</strong>'+F.map(x=>`<div class="l">${bar(x,'fish')}</div><button data-i="${DAYS.indexOf(x)}">${fmt(x.t0,{weekday:'short'})} ${fmt(x.t0,{day:'numeric'})}</button><div>${bar(x,'surf')}</div>`).join('')+'<em>Out of 10. Tap a day to see the conditions.</em>';
  $('prov').textContent=(isLive?'Live now. ':'This copy could not reach live data, so it is showing a saved forecast. ')+'Waves are the GFS and ECMWF models from Open-Meteo. '+(fc.src==='met'?'Weather is from MET Norway, which gives no gusts here, so gusts are the average wind plus 50%. It also gives no past rain, so the heavy rain warning is only partly checked.':'Weather is from Open-Meteo.');
  scene(d);$('hs').textContent='Highest swell, '+(UNIT.ft?'feet':'metres');$('hw').textContent='Highest wind, with gusts above, '+(UNIT.kph?'kph':'knots');
  const cv=(k,u)=>x=>x.v[k]&&x.v[k].map(u);bars('cs',F,cv('sea',len),null,UNIT.ft?10:3.2,UNIT.ft?3:1,x=>x.toFixed(1));bars('cw',F,cv('wind',spd),cv('gust',spd),UNIT.kph?60:30,UNIT.kph?20:10,Math.round)}
 // The day chart. All rows share one time axis, with names in the space left of midnight.
 let only=null,geo=null,cur=null;
-const COL=a=>`var(--${a})`;
 const tideAt=t=>{for(let i=1;i<EX.length;i++)if(EX[i].t>=t&&EX[i-1].t<=t){const a=EX[i-1],b=EX[i];return{h:a.h+(b.h-a.h)*(1-Math.cos(Math.PI*(t-a.t)/(b.t-a.t)))/2,up:b.k}}return{h:.9,up:1}};
 const barTime=(a,b)=>span(a,b).replace(/:00/g,'');
 function scene(d){
@@ -251,22 +254,25 @@ function scene(d){
  let p='';const from=d.t0-G/(W-G)*D;for(let i=0;i<=120;i++){const t=from+(end-from)*i/120;p+=(i?'L':'M')+X(t).toFixed(1)+' '+Y(tideAt(t).h).toFixed(1)}
  let g=`<rect width="${W}" height="${Ht}" fill="var(--sky)"/><rect width="${sr}" height="${TB}" fill="var(--night)"/><rect x="${ss}" width="${W-ss}" height="${TB}" fill="var(--night)"/>`;
  let bars='',cols='';
- list.forEach((a,i)=>{const y=10+i*26,c=COL(a),x=d.a[a],all=d.all[a]||[x];
+ list.forEach((a,i)=>{const y=10+i*26,x=d.a[a],all=d.all[a]||[x];
   bars+=tx(12,y+15,NAME[a]);
   if(x.none){bars+=tx(G,y+15,'No window today');return}
-  all.forEach(q=>{const best=q.x===x.x,x1=Math.max(G,X(q.x)),x2=Math.min(W,X(q.y));if(x2<=G||x1>=W)return;const w=Math.max(18,x2-x1),l=Math.min(x1,W-w),op=x.over?.45:best?1:.6;
-   if(['surf','fish','beach'].includes(a)&&best&&!x.over)cols+=`<path d="M${x1} ${y+20}H${x2}V${TB}H${x1}Z" fill="${c}" opacity="${only?.28:.16}"/>`;
-   bars+=`<rect x="${l}" y="${y}" width="${w}" height="20" rx="4" fill="${c}" opacity="${op}"/>`+tx(l+w/2,y+15,num(q),'class="v" text-anchor="middle"');
+  all.forEach(q=>{const best=q.x===x.x,x1=Math.max(G,X(q.x)),x2=Math.min(W,X(q.y));if(x2<=G||x1>=W)return;const w=Math.max(18,x2-x1),l=Math.min(x1,W-w),op=x.over?.5:1,q1=tier(rating(q));
+   if(['surf','fish','beach'].includes(a)&&best&&!x.over)cols+=`<path d="M${x1} ${y+20}H${x2}V${TB}H${x1}Z" fill="var(--ink)" opacity="${only?.16:.1}"/>`;
+   bars+=`<rect x="${l}" y="${y}" width="${w}" height="20" rx="4" class="w ${q1}" opacity="${op}"/>`+tx(l+w/2,y+15,num(q),`class="v ${x.over?'':q1}" text-anchor="middle"`);
    if(!best)return;
    const others=all.filter(o=>o!==q).map(o=>[X(o.x),X(o.y)]),R0=Math.min(W,...others.filter(o=>o[0]>=l).map(o=>o[0])),L0=Math.max(G,...others.filter(o=>o[1]<=l+w).map(o=>o[1])),rr=R0-l-w-10,lr=l-L0-10;
-   let s=barTime(q.x,q.y)+(x.over?', passed':'');const need=()=>s.length*6.5;if(need()>Math.max(rr,lr))s=s.replace(/ [ap]m (?=to)/,' ');if(need()>Math.max(rr,lr))s='';
+   let s=barTime(q.x,q.y)+(x.over?', passed':'');const need=()=>s.length*6.5;if(need()>Math.max(rr,lr))s=s.replace(/ [ap]m (?=to)/,' ');if(need()>Math.max(rr,lr))s=s.replace(/ [ap]m/g,'');if(need()>Math.max(rr,lr))s='';
    if(s)bars+=rr>=lr?tx(l+w+5,y+15,s):tx(l-5,y+15,s,'text-anchor="end"')})});
  g+=cols+bars;
  // Sunrise and sunset where the background changes
  g+=tx(sr-5,S0+20,'Sunrise','text-anchor="end"')+tx(sr-5,S0+35,tm(d.sr),'text-anchor="end"')+tx(ss-5,S0+20,'Sunset','text-anchor="end"')+tx(ss-5,S0+35,tm(d.ss),'text-anchor="end"');
  g+=`<path d="${p}V${TB}H0Z" fill="var(--sea)"/><path d="${p}" fill="none" stroke="#fff" stroke-width="3"/>`;
  g+=tx(12,TB-12,'Tide','class="t"');
- EX.filter(e=>e.t>=d.t0&&e.t<end).forEach(e=>{const x=Math.max(G-14,Math.min(W-30,X(e.t))),y=Y(e.h);[e.k?'High':'Low',tm(e.t),m1(e.h)].forEach((s,i)=>g+=tx(x,y+19+i*15,s,'class="t" text-anchor="middle"'))});
+ EX.filter(e=>e.t>=d.t0&&e.t<end).forEach(e=>{const x=Math.max(G-14,Math.min(W-30,X(e.t))),y=Y(e.h);
+  // A high tide too near the edge to fit under the curve is labelled above it
+  if(e.k&&Math.abs(x-X(e.t))>6){const r=x>W/2,o=r?'text-anchor="end"':'',ex=r?W-4:G-34;g+=tx(ex,y-24,tm(e.t),o)+tx(ex,y-9,'High '+m1(e.h),o);return}
+  [e.k?'High':'Low',tm(e.t),m1(e.h)].forEach((s,i)=>g+=tx(x,y+19+i*15,s,'class="t" text-anchor="middle"'))});
  // Wind and swell, hour by hour
  g+=`<rect y="${TB}" width="${W}" height="${Ht-TB}" fill="var(--deep)"/>`;
  [[6,'6 am'],[12,'Noon'],[18,'6 pm']].forEach(([h,s])=>{const x=X(d.t0+h*H);g+=`<line x1="${x}" x2="${x}" y1="${TB}" y2="${Ht-20}" stroke="#fff" opacity=".5"/>`+tx(x,Ht-6,s,'class="t" text-anchor="middle"')});
