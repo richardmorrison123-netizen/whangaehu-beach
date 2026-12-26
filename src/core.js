@@ -6,7 +6,8 @@ const LIMITS={
  fish:{wind:[10,15,20],gust:[15,20,25],sea:[1,1.5,2],off:[1,2,3],hours:[2,4],shortOff:[2,1]},
  beach:{start:2,duskMinutes:65,wind:[15,20],sea:1.5},
  // Swimming starts at 10. Points off are on the 1 to 10 scale. Air and water count when below the figure.
- swim:{waves:[.5,1],wavesOff:[2,4],wind:[10,15,20],windOff:[1,2,4],airBelow:[22,19,16],airOff:[1,2,4],waterBelow:[19,17,15],waterOff:[1,2,4]},
+ // Hot air and light wind matter most; sea temperature is mainly information.
+ swim:{waves:[1],wavesOff:[1],wind:[10,15,20],windOff:[2,4,6],airBelow:[24,21,18],airOff:[2,4,6],waterBelow:[17],waterOff:[1]},
  dive:{sea:[.5,1],seaOff:[1,3],wind:[10,15],windOff:[1,2],period:12},
  camp:{gust:[21,27],gustOff:[1,3],rain:[2,10],rainOff:[1,2],coldNight:10}};
 const H=36e5,D=864e5,LAT=-40.4,LON=176.64,KEYS=['temp','rain','code','wind','wdir','gust','uv','sea','seaLo','swell','per','sdir','sst','hum'];
