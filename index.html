@@ -21,16 +21,15 @@ header{background:var(--sky);padding-top:14px}
 .top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;font-weight:600;line-height:1.25}.top small{display:block;font-size:14px;margin-top:3px}
 #when{margin:2px 0 0;font-weight:600}
 h1{font-size:clamp(38px,10vw,56px);margin-top:16px}
-#rates{grid-template-columns:repeat(3,1fr);gap:10px 8px;margin:12px 0 0;max-width:740px}@media(min-width:600px){#rates{grid-template-columns:repeat(6,1fr)}}#rates dt{color:var(--ink);font-weight:600;font-size:16px}#rates dd{font:700 clamp(48px,15vw,76px)/.95 "Barlow Condensed","Arial Narrow",sans-serif}
+#rates{grid-template-columns:repeat(6,auto);justify-content:space-between;gap:4px;margin:10px 0 0;max-width:620px}#rates dt{color:var(--ink);font-weight:600;font-size:14px}#rates dd{font:700 34px/1 "Barlow Condensed","Arial Narrow",sans-serif}
 #why{margin:10px 0 0;max-width:38em;font-size:17px}
-#scene{display:block;width:100%;height:470px;margin-top:6px;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:crosshair}#scene:focus-visible{outline:3px solid var(--red);outline-offset:-3px}#read{margin:8px 0 0;font-size:15px;min-height:1.5em}@media(max-width:480px){#read{min-height:3em}}
+#scene{display:block;width:100%;height:470px;margin-top:6px;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:crosshair}#scene:focus-visible{outline:3px solid var(--red);outline-offset:-3px}#read{margin:8px 0 0;font-size:clamp(12.5px,3.55vw,15px);min-height:1.5em;white-space:nowrap}
 #scene text{font:600 13px Barlow,system-ui,sans-serif;fill:var(--ink)}
 #scene .t{fill:#fff}#scene .v{fill:var(--bg)}
-.sea{background:var(--deep);color:#fff;padding-block:14px 16px}
-#days{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x proximity;padding:2px 18px;max-width:1000px;margin:auto;scrollbar-width:none}
-#days button{flex:none;scroll-snap-align:center;width:74px;min-height:76px;border:0;border-radius:10px;background:#ffffff1c;color:#fff;font:600 14px/1.25 Barlow,system-ui,sans-serif;padding:8px 4px;cursor:pointer}
+#days{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x proximity;padding:12px 18px 0;max-width:1000px;margin:auto;scrollbar-width:none}
+#days button{flex:none;scroll-snap-align:center;width:74px;min-height:76px;border:0;border-radius:10px;background:var(--night);color:var(--ink);font:600 14px/1.25 Barlow,system-ui,sans-serif;padding:8px 4px;cursor:pointer}
 #days button b{display:block;font:700 24px/1.1 "Barlow Condensed",sans-serif}
-#days button[aria-pressed=true]{background:#ffc93c;color:#0b2a31}
+#days button[aria-pressed=true]{background:var(--ink);color:var(--sky)}
 button:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset:2px}
 section{padding-block:30px 4px}
 h2{font-size:32px;margin-bottom:6px}
@@ -55,9 +54,10 @@ a{color:inherit}
 .beach{border:0}.k{color:var(--soft);font-size:15px;margin:14px 0 0}.st{grid-column:2/-1;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:8px;margin:6px 0 0}.st .n{font-size:22px;text-align:left}.seg{display:flex;flex:none;gap:6px;justify-content:flex-end}#pickl{display:flex;justify-content:flex-end;align-items:center;gap:10px;margin-top:8px;font:600 15px Barlow,system-ui,sans-serif}#pick{height:46px;border:2px solid var(--ink);border-radius:10px;background:var(--sky);color:var(--ink);font:inherit;padding:0 8px;cursor:pointer}#pick:focus-visible{outline:3px solid var(--red);outline-offset:2px}.seg div{display:flex;border:2px solid var(--ink);border-radius:10px;overflow:hidden}.seg button{border:0;background:none;color:var(--ink);font:600 15px Barlow,system-ui,sans-serif;min-width:40px;height:42px;padding:0 8px;cursor:pointer}.seg button[aria-pressed=true]{background:var(--ink);color:var(--sky)}.seg button:focus-visible{outline-offset:-5px}</style></head><body>
 <header><div class="w"><div class="top"><div>Whangaehu Beach<small id="src" role="status">Loading forecast</small></div><div id="units" class="seg"><div role="group" aria-label="Height units"><button id="um" data-k="ft" data-v="0">m</button><button id="uf" data-k="ft" data-v="1">ft</button></div><div role="group" aria-label="Wind units"><button id="uk" data-k="kph" data-v="0">knots</button><button id="uh" data-k="kph" data-v="1">kph</button></div></div></div>
 <label id="pickl">Show on chart <select id="pick" autocomplete="off"><option value="">All activities</option><option value="surf">Surf</option><option value="fish">Boat</option><option value="swim">Swim</option><option value="dive">Dive</option><option value="beach">Surfcast</option></select></label>
-<h1 id="head">Today</h1><p id="when"></p><dl id="rates" aria-label="Ratings out of 10"></dl><p id="why"></p><p id="read">Slide along the chart to see any time.</p></div>
+<h1 id="head">Today</h1><p id="when"></p><dl id="rates" aria-label="Ratings out of 10"></dl><p id="why"></p></div>
+<div id="days" role="group" aria-label="Choose a day"></div>
+<div class="w"><p id="read">Slide along the chart to see any time.</p></div>
 <svg id="scene" role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="1439" aria-valuenow="720"></svg></header>
-<div class="sea"><div id="days" role="group" aria-label="Choose a day"></div></div>
 <main class="w" id="main">
 <section><h2 id="sh">Ratings</h2><div id="acts"></div></section>
 <section><h2 id="ch">Conditions</h2><dl id="cond"></dl></section>
