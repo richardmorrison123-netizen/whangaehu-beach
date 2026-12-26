@@ -11,27 +11,37 @@ const num=x=>rating(x)??'–';
 // Rating colours: 8 to 10 green, 6 and 7 blue, 4 and 5 yellow, 1 to 3 red.
 const tier=n=>n==null?'':n>7?'q-g':n>5?'q-b':n>3?'q-y':'q-r',hue=x=>`<span class="q ${tier(rating(x))}">${num(x)}</span>`;
 const known=d=>A.some(a=>d.a[a].s!=null);
+// Weather words and icons, from the WMO code
+const wx=x=>x==null?'No forecast':x>=95?'Thunderstorms':x>=80?'Showers':x>=61?'Rain':x>=51?'Light rain':x>=45?'Fog':x>=3?'Cloudy':x>=2?'Part cloud':x>=1?'Mostly fine':'Fine';
+const CLD='<path d="M7 19h10a4 4 0 0 0 .6-7.95A5.5 5.5 0 0 0 7.1 10.6 4.2 4.2 0 0 0 7 19Z"/>',CLR='<path d="M7 15h10a3.6 3.6 0 0 0 .5-7.15A5 5 0 0 0 7.9 7.4 3.8 3.8 0 0 0 7 15Z"/>';
+const ICON={sun:'<circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.3M12 19.2v2.3M2.5 12h2.3M19.2 12h2.3M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"/>',part:'<path d="M9 2v1.8M3.3 4.3l1.3 1.3M1.5 10h1.8M14.7 4.3l-1.3 1.3M5.2 11.2A4 4 0 1 1 12.6 8"/><path d="M9 20h8.5a3.5 3.5 0 0 0 .4-6.97A4.8 4.8 0 0 0 8.8 12.7 3.7 3.7 0 0 0 9 20Z"/>',cloud:CLD,rain:CLR+'<path d="M8.5 18l-1 3M12.5 18l-1 3M16.5 18l-1 3"/>',storm:CLR+'<path d="M12.8 15.5l-2.3 3.4h3l-2 3.4"/>',fog:CLR+'<path d="M5 18.3h14M7.5 21.3h9"/>'};
+const icon=x=>x==null?'':`<svg class="ic" viewBox="0 0 24 24" role="img" aria-label="${wx(x)}">${ICON[x>=95?'storm':x>=51?'rain':x>=45?'fog':x>=3?'cloud':x>=2?'part':'sun']}</svg>`;
 function draw(){
  const d=DAYS[sel];if(!d){$('head').textContent='No tides stored';$('main').hidden=true;return}
  const nm=nameOf(d),age=(now()-fc.at)/D,near=Math.round((d.t0-T0())/D)<2;
  $('src').textContent=isLive?'Live, updated '+tm(fc.at):'Not live: forecast from '+(age<1&&Math.floor(fc.at/D)*D===T0()?'':fmt(fc.at,{day:'numeric',month:'short'})+', ')+tm(fc.at);
  $('head').textContent=nm;$('when').textContent=fmt(d.t0,near?{weekday:'long',day:'numeric',month:'long'}:{day:'numeric',month:'long'});
  $('rates').innerHTML=['surf','fish','beach','swim','dive','camp'].map(a=>`<div><dt>${NAME[a]}</dt><dd>${hue(d.a[a])}</dd></div>`).join('');
- $('days').innerHTML=DAYS.map((x,i)=>{const q=!known(x)?'Tides only':`Surf ${hue(x.a.surf)}<br>Boat ${hue(x.a.fish)}`;return`<button id="d${i}" aria-pressed="${i===sel}">${i===0?'Today':fmt(x.t0,{weekday:'short'})}<b>${fmt(x.t0,{day:'numeric'})}</b>${q}</button>`}).join('');
+ $('days').innerHTML=DAYS.map((x,i)=>{const q=!known(x)?'Tides only':`Surf ${hue(x.a.surf)}<br>Boat ${hue(x.a.fish)}`;return`<button id="d${i}" aria-pressed="${i===sel}">${i===0?'Today':fmt(x.t0,{weekday:'short'})}<b>${fmt(x.t0,{day:'numeric'})}${icon(x.v.sky)}</b>${q}</button>`}).join('');
  $('sh').textContent=near?nm+'’s ratings':nm+' ratings';
  $('acts').innerHTML=A.map(a=>{const x=d.a[a],n=rating(x),why=x.none?a==='fish'?'No low tide window between 8 am and 6 pm':'No daylight window at the right tide':x.s==null?'No rating: a needed forecast is missing':x.why,st=x.stats?`<dl class="st">${x.stats.map(q=>`<div><dt>${q[0]}</dt><dd class="n">${q[1]}</dd></div>`).join('')}</dl>`:'',
   // A warning that repeats the start of the reason is shown once
   dup=x.stop&&why.startsWith(x.stop),rest=dup?why.slice(x.stop.length):why;
   return`<div class="a ${a} ${tier(n)}"><h3>${NAME[a]}</h3><div class="p" role="img" aria-label="${n==null?'No rating':n+' out of 10'}">${[...Array(10).keys()].map(i=>`<i class="${n!=null&&i<n?'on':''}"></i>`).join('')}</div><span class="n">${hue(x)}</span><p>${x.none?'':`<b>${a==='camp'?'Through the night':span(x.x,x.y)}</b>${x.over?' (passed)':''}${a==='fish'?`, ${+x.hrs.toFixed(1)} h around low tide`:''}. `}${x.stop?`<b class="r">${esc(x.stop)}</b>${dup?'':'. '}`:''}${rest?esc(rest)+'.':''}${a==='dive'?' Visibility not known: check at the beach.':a==='fish'?` Launch call is yours.${d.w.fish.length>1?' Also a low tide window '+d.w.fish.filter(w=>w[0]!==x.x).map(w=>span(...w)).join(', ')+'.':''}`:''}</p>${st}</div>`}).join('');
  const v=d.v,R=(p,u,f=Math.round)=>p?(f(p[0])===f(p[1])?f(p[0]):f(p[0])+' to '+f(p[1]))+u:'No forecast',ex=EX.filter(e=>e.t>=d.t0&&e.t<d.t0+D),c=v.noon||{},est=fc.gustEst?' (estimate)':'';
- const wx=x=>x==null?'':x>=95?'Thunderstorms':x>=80?'Showers':x>=61?'Rain':x>=51?'Drizzle or light rain':x>=45?'Fog':x>=3?'Cloudy':x>=1?'Part cloud':'Fine';
  const row=(t,n,s)=>`<div><dt>${t}</dt><dd><span class="n">${n}</span><small>${s}</small></dd></div>`,tide=k=>row(k?'High tide':'Low tide',ex.filter(e=>e.k===k).map(e=>tm(e.t)).join('<br>'),ex.filter(e=>e.k===k).map(e=>m1(e.h)).join(' and '));
  $('ch').textContent=near?nm+'’s conditions':nm+' conditions';
- $('why').textContent=v.sea?`Swell ${R(v.sea,lenU(),x=>len(x).toFixed(1))}. Wind ${R(v.wind,spdU(),x=>Math.round(spd(x)))}, gusts to ${kn(v.gust[1])}. ${wx(v.code)}, ${R(v.temp,'°')}.`:'Tides only. No wind and sea forecast for this day yet.';
+ // Weather row, with the table through the day behind a tap
+ const dry=!known(d)||!v.temp;$('wx').hidden=dry;$('why').hidden=!dry;$('why').textContent='Tides only. No weather forecast for this day yet.';
+ if(!dry){const cell=(a,b)=>`<span><b>${a}</b>${b}</span>`,uv=v.uv==null?null:Math.round(v.uv);
+  $('wxs').innerHTML=`<span class="k0">${icon(v.sky)}${cell(R(v.temp,'°').replace(' to ','–'),wx(v.sky))}</span>`+cell(v.wind?`${kn(v.wind[1])} ${dn(c.wdir)}`:'No forecast',v.gust?'Gusts '+kn(v.gust[1]):'Wind')+cell(v.rain==null?'No forecast':v.rain<.2?'Dry':(v.rain<10?v.rain.toFixed(1):Math.round(v.rain))+' mm','Rain')+cell(uv??'–',uv==null?'No UV yet':'UV '+(uv<3?'low':uv<6?'moderate':uv<8?'high':uv<11?'very high':'extreme'));
+  const T=[9,12,15,18].map(h=>d.hr[h]),no='<td>–</td>',tr=(n,f)=>`<tr><th scope="row">${n}</th>${T.map((h,i)=>f(h,i)??no).join('')}</tr>`,sum=t=>{const q=d.hr.filter(h=>h.t>=t&&h.t<t+3*H&&h.rain!=null);return q.length===3?q.reduce((x,h)=>x+h.rain,0):null};
+  $('wxt').innerHTML=`<tr><td></td>${T.map(h=>`<th scope="col">${tm(h.t).replace(':00','').replace('12 pm','Noon')}</th>`).join('')}</tr>`+tr('Sky',h=>h.code==null?null:`<td>${icon(h.code)}</td>`)+tr('Temp',h=>h.temp==null?null:`<td>${Math.round(h.temp)}°</td>`)+tr('Rain, mm',h=>{const x=sum(h.t);return x==null?null:`<td>${x<.1?0:x.toFixed(1)}</td>`})+tr('Humidity',h=>h.hum==null?null:`<td>${Math.round(h.hum)}%</td>`)+tr('UV',h=>h.uv==null?null:`<td>${Math.round(h.uv)}</td>`);
+  $('wxn').textContent='Rain is the total for the 3 hours from each time.'+($('wxt').textContent.includes('–')?' A dash means the current weather source has no figure for that time.':'')}
  $('cond').innerHTML=row('Swell',R(v.sea,lenU(),x=>len(x).toFixed(1)),v.sea&&c.sdir!=null?`from the ${dn(c.sdir)} at ${Math.round(c.per)} s`:'')
- +row('Wind',R(v.wind,spdU(),x=>Math.round(spd(x))),v.gust?`${dn(c.wdir)} at 1 pm, gusts to ${kn(v.gust[1])}${est}`:'')
+ +row('Wind',R(v.wind,spdU(),x=>Math.round(spd(x))),v.gust?`${dn(c.wdir)}${c.t!=null?' at '+tm(c.t).replace(':00',''):''}, gusts to ${kn(v.gust[1])}${est}`:'')
  +tide(1)+tide(0)
- +row('Weather',v.temp?R(v.temp,'°'):'No forecast',v.temp?wx(v.code)+(v.rain!=null?', '+(v.rain<.2?'dry':v.rain.toFixed(1)+' mm'):''):'')
+ +row('Weather',v.temp?R(v.temp,'°'):'No forecast',v.temp?wx(v.sky)+(v.rain!=null?', '+(v.rain<.2?'dry':v.rain.toFixed(1)+' mm'):''):'')
  +row('UV index',v.uv==null?'No forecast':Math.round(v.uv),v.uv==null?'':v.uv>=3?'cover up, sunscreen on':'low')
  +row('Water',v.sst==null?'No forecast':Math.round(v.sst)+'°','at the surface')
  +row('Sun',tm(d.sr),'sets '+tm(d.ss))+row('Moon',d.moon.name,Math.round((1-Math.cos(2*Math.PI*d.moon.p))*50)+'% lit');
@@ -63,7 +73,8 @@ function scene(d){
    if(s)bars+=rr>=lr?tx(l+w+5,y+15,s):tx(l-5,y+15,s,'text-anchor="end"')})});
  g+=cols+bars;
  // Sunrise and sunset where the background changes
- g+=tx(sr-5,S0+20,'Sunrise','text-anchor="end"')+tx(sr-5,S0+35,tm(d.sr),'text-anchor="end"')+tx(ss-5,S0+20,'Sunset','text-anchor="end"')+tx(ss-5,S0+35,tm(d.ss),'text-anchor="end"');
+ g+=tx(sr-5,S0+20,'Sunrise','text-anchor="end"')+tx(sr-5,S0+35,tm(d.sr),'text-anchor="end"');
+ const nx=today?X(N):-1,near=nx>ss-95&&nx<ss,sx=near&&nx>ss-55?nx-5:ss-5,sy=near?10:0;g+=tx(sx,S0+20+sy,'Sunset','text-anchor="end"')+tx(sx,S0+35+sy,tm(d.ss),'text-anchor="end"');
  g+=`<path d="${p}V${TB}H0Z" fill="var(--sea)"/><path d="${p}" fill="none" stroke="#fff" stroke-width="3"/>`;
  g+=tx(12,TB-12,'Tide','class="t"');
  EX.filter(e=>e.t>=d.t0&&e.t<end).forEach(e=>{const x=Math.max(G-14,Math.min(W-30,X(e.t))),y=Y(e.h);
@@ -106,7 +117,7 @@ const Q='?latitude=-40.40&longitude=176.65&timezone=Pacific%2FAuckland&forecast_
 let busy=false;
 async function load(){if(busy)return;busy=true;
  try{const get=async u=>{const c=new AbortController(),t=setTimeout(()=>c.abort(),12e3);try{const r=await fetch(u,{signal:c.signal});if(!r.ok)throw Error(r.status);return await r.json()}finally{clearTimeout(t)}},sea='https://marine-api.open-meteo.com/v1/marine'+Q;
-  const weather=async()=>{try{return[readOpenMeteo(await get('https://api.open-meteo.com/v1/forecast'+Q+'&wind_speed_unit=kn&models=gfs_seamless,ecmwf_ifs025&hourly=temperature_2m,precipitation,weather_code,wind_speed_10m,wind_direction_10m,wind_gusts_10m,uv_index')),'om']}catch{return[readMet(await get('https://api.met.no/weatherapi/locationforecast/2.0/complete?lat=-40.40&lon=176.64')),'met']}};
+  const weather=async()=>{try{return[readOpenMeteo(await get('https://api.open-meteo.com/v1/forecast'+Q+'&wind_speed_unit=kn&models=gfs_seamless,ecmwf_ifs025&hourly=temperature_2m,precipitation,weather_code,wind_speed_10m,wind_direction_10m,wind_gusts_10m,uv_index,relative_humidity_2m')),'om']}catch{return[readMet(await get('https://api.met.no/weatherapi/locationforecast/2.0/complete?lat=-40.40&lon=176.64')),'met']}};
   const[w,m,s]=await Promise.all([weather(),get(sea+'&models=ncep_gfswave025,ecmwf_wam025&hourly=wave_height,swell_wave_height,swell_wave_period,swell_wave_direction'),get(sea+'&hourly=sea_surface_temperature').catch(()=>null)]);
   fc=combine(w[0],w[1],m,s,now());isLive=true;try{localStorage.setItem('whangaehu-2',JSON.stringify(fc))}catch{}
  }catch{isLive=false}

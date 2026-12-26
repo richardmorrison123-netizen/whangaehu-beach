@@ -9,7 +9,7 @@ const LIMITS={
  swim:{waves:[.5,1],wavesOff:[2,4],wind:[10,15,20],windOff:[1,2,4],airBelow:[22,19,16],airOff:[1,2,4],waterBelow:[19,17,15],waterOff:[1,2,4]},
  dive:{sea:[.5,1],seaOff:[1,3],wind:[10,15],windOff:[1,2],period:12},
  camp:{gust:[21,27],gustOff:[1,3],rain:[2,10],rainOff:[1,2],coldNight:10}};
-const H=36e5,D=864e5,LAT=-40.4,LON=176.64,KEYS=['temp','rain','code','wind','wdir','gust','uv','sea','seaLo','swell','per','sdir','sst'];
+const H=36e5,D=864e5,LAT=-40.4,LON=176.64,KEYS=['temp','rain','code','wind','wdir','gust','uv','sea','seaLo','swell','per','sdir','sst','hum'];
 // Every time is NZ wall-clock held as if it were UTC, so a phone in any time zone shows beach time.
 const P=s=>Date.parse(s+'Z');
 const NZF=new Intl.DateTimeFormat('en-GB',{timeZone:'Pacific/Auckland',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
@@ -48,12 +48,12 @@ function moon(day){const n=day+12*H;let k=Math.floor((n-Date.UTC(2000,0,6))/D/29
 const pickKeys=(h,b)=>Object.keys(h).filter(k=>k===b||k.startsWith(b+'_ncep')||k.startsWith(b+'_ecmwf')||k.startsWith(b+'_gfs'));
 const at=(h,b,i,f)=>{const v=pickKeys(h,b).map(k=>h[k][i]).filter(x=>x!=null);return v.length?f(v):null};
 const first=v=>v[0];
-function readOpenMeteo(j){const h=j.hourly;return h.time.map((t,i)=>({t:P(t),temp:at(h,'temperature_2m',i,first),rain:at(h,'precipitation',i,max),code:at(h,'weather_code',i,max),wind:at(h,'wind_speed_10m',i,max),wdir:at(h,'wind_direction_10m',i,first),gust:at(h,'wind_gusts_10m',i,max),uv:at(h,'uv_index',i,max)}))}
+function readOpenMeteo(j){const h=j.hourly;return h.time.map((t,i)=>({t:P(t),temp:at(h,'temperature_2m',i,first),rain:at(h,'precipitation',i,max),code:at(h,'weather_code',i,max),wind:at(h,'wind_speed_10m',i,max),wdir:at(h,'wind_direction_10m',i,first),gust:at(h,'wind_gusts_10m',i,max),uv:at(h,'uv_index',i,max),hum:at(h,'relative_humidity_2m',i,first)}))}
 const SYM=s=>!s?null:/thunder/.test(s)?95:/heavyrain/.test(s)?65:/showers/.test(s)?80:/lightrain|drizzle/.test(s)?51:/rain|sleet/.test(s)?61:/fog/.test(s)?45:/^cloudy/.test(s)?3:/partly/.test(s)?2:/fair/.test(s)?1:0;
 function readMet(j){const s=j.properties.timeseries.map(x=>({t:nz(x.time),d:x.data.instant.details,n:x.data.next_1_hours,s:x.data.next_6_hours})),o=[];
  s.forEach((a,i)=>{const b=s[i+1];if(!b||b.t-a.t>7*H)return;const n=Math.round((b.t-a.t)/H),q=n===1&&a.n?a.n:a.s,r=q?.details?.precipitation_amount;
   for(let k=0;k<n;k++){const f=k/n,mix=x=>a.d[x]==null||b.d[x]==null?a.d[x]??null:a.d[x]+(b.d[x]-a.d[x])*f,w=mix('wind_speed')*1.94384;
-   o.push({t:a.t+k*H,temp:mix('air_temperature'),rain:r==null?null:r/(q===a.n?1:Math.max(n,6)),code:SYM(q?.summary?.symbol_code),wind:w,wdir:(f<.5?a:b).d.wind_from_direction,gust:w*1.5,uv:a.d.ultraviolet_index_clear_sky??null})}});return o}
+   o.push({t:a.t+k*H,temp:mix('air_temperature'),rain:r==null?null:r/(q===a.n?1:Math.max(n,6)),code:SYM(q?.summary?.symbol_code),wind:w,wdir:(f<.5?a:b).d.wind_from_direction,gust:w*1.5,uv:a.d.ultraviolet_index_clear_sky??null,hum:mix('relative_humidity')})}});return o}
 function combine(wx,src,m,sst,when){
  const M={},h=m.hourly;h.time.forEach((t,i)=>{M[P(t)]={sea:at(h,'wave_height',i,max),seaLo:at(h,'wave_height',i,min),swell:at(h,'swell_wave_height',i,first),per:at(h,'swell_wave_period',i,first),sdir:at(h,'swell_wave_direction',i,first)}});
  const T={};sst?.hourly?.time.forEach((t,i)=>T[P(t)]=sst.hourly.sea_surface_temperature[i]);
@@ -109,7 +109,10 @@ function world(fc,EX){
   const lw=EX.filter(e=>!e.k&&e.t>t0-3*H&&e.t<t0+D+3*H).map(e=>[Math.max(e.t-2*H,t0+8*H),Math.min(e.t+2*H,t0+18*H)]).filter(x=>x[1]-x[0]>=H/4);
   d.w.fish=lw;put('fish',lw.map(([x,y])=>{const c=cond(x,y),hrs=(y-x)/H;return{x,y,hrs,c,s:null,...(c&&S.fish(c,hrs))}}));
   d.hr=[...Array(24).keys()].map(i=>({t:t0+i*H,...by[t0+i*H]}));
-  const r=(k,...f)=>{const a=vals(k,t0,t0+D-H),b=[k,...f].flatMap(x=>vals(x,t0,t0+D-H));return a.length>=12?[min(b),max(a)]:null};
-  d.v={sea:r('sea','seaLo','swell'),wind:r('wind'),gust:r('gust'),temp:r('temp'),uv:by[t0+13*H]?.uv==null?null:max(vals('uv',t0,t0+D)),sst:max(vals('sst',t0+12*H,t0+13*H)),rain:r('rain')?vals('rain',t0,t0+D-H).reduce((x,y)=>x+y,0):null,code:max(vals('code',t0+8*H,t0+18*H)),noon:by[t0+13*H]};
+  const r=(k,...f)=>{const a=vals(k,t0,t0+D-H),b=[k,...f].flatMap(x=>vals(x,t0,t0+D-H));return a.length>=Math.min(12,Math.max(1,Math.floor((t0+D-N)/H)-1))?[min(b),max(a)]:null};
+  // The day's sky in one code: rain only if it matters, otherwise the middle hour of 8 am to 6 pm by cloud
+  const hrs=d.hr.filter(h=>h.code!=null),day8=hrs.filter(h=>h.t>=t0+8*H&&h.t<=t0+18*H),sk=day8.length?day8:hrs,wetH=sk.filter(h=>h.code>=51),mm=wetH.reduce((x,h)=>x+(h.rain||0),0),top=max(sk.map(h=>h.code));
+  const sky=!sk.length?null:top>=95||wetH.length*2>=sk.length?top:mm>=.2?80:sk.map(h=>h.code>=51?3:h.code).sort((x,y)=>x-y)[sk.length>>1];
+  d.v={sea:r('sea','seaLo','swell'),wind:r('wind'),gust:r('gust'),temp:r('temp'),sky,uv:by[t0+13*H]?.uv==null&&N<t0+13*H?null:max(vals('uv',t0,t0+D)),sst:max(vals('sst',t0+12*H,t0+13*H)),rain:r('rain')?vals('rain',t0,t0+D-H).reduce((x,y)=>x+y,0):null,noon:by[t0+13*H]||by[Math.ceil(N/H)*H]};
   return d}
  return{day,S,cond}}
