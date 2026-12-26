@@ -8,3 +8,4 @@ let d=mk('2027-01-04',{swell:1,per:14,sdir:180,wind:18,wdir:180,gust:31,sea:2.9}
 d=mk('2026-12-27',{swell:1.2,per:9,sdir:180,wind:8,wdir:112,gust:18,sea:1.3});console.log('27 Dec fish (want 6, 19:12-22:12)',c.rating(d.a.beach),c.tm(d.a.beach.x),c.tm(d.a.beach.y),'boat',c.rating(d.a.fish),c.tm(d.a.fish.x),c.tm(d.a.fish.y),d.a.fish.why);
 d=mk('2027-01-04',{swell:1,per:14,sdir:180,wind:18,wdir:180,gust:31,sea:2.9});console.log('4 Jan boat (want 1)',c.rating(d.a.fish),d.a.fish.stop);
 d=mk('2026-12-31',{swell:1,per:9,sdir:180,wind:5,wdir:0,gust:8,sea:.8});console.log('31 Dec calm, 1.4 h window (want 6)',c.rating(d.a.fish),c.tm(d.a.fish.x));
+d=mk('2026-12-30',{swell:.5,per:9,sdir:180,wind:12,wdir:180,gust:16,sea:.6,temp:24,sst:18});console.log('Swim 24 air, 18 sea, 12 kn, 0.6 m (want 6)',c.rating(d.a.swim));

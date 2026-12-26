@@ -53,7 +53,7 @@ dt{color:var(--soft);font-size:14px}dd{margin:0}dd .n{font-size:27px;display:blo
 details{margin:32px 0 48px;border-top:2px solid var(--ink)}summary{cursor:pointer;padding:14px 0;font:700 23px "Barlow Condensed",sans-serif}
 details li{margin-bottom:8px}ul{padding-left:20px;margin:6px 0}
 a{color:inherit}
-.beach{border:0}</style></head><body>
+.beach{border:0}.st{grid-column:2/-1;grid-template-columns:repeat(4,auto);gap:8px;margin:6px 0 0}.st .n{font-size:22px;text-align:left}</style></head><body>
 <header><div class="w"><div class="top"><span>Whangaehu Beach</span><span id="src" role="status">Loading forecast</span></div>
 <h1 id="head">Today</h1><p id="when"></p><dl id="rates" aria-label="Ratings out of 10"></dl><p id="why"></p></div>
 <svg id="scene" role="img"></svg></header>
@@ -74,7 +74,8 @@ a{color:inherit}
 <li>Surf: 1.2 to 1.8 m of swell rates highest. A period of 11 seconds or more adds to it. Under 7 seconds, wind that is not offshore, or swell from elsewhere brings it down.</li>
 <li>Boat fishing: starts at 10. It drops by 2, 4 or 6 as wind passes 10, 15 and 20 knots or gusts pass 15, 20 and 25, and again as sea passes 1.0, 1.5 and 2.0 m. A window under 4 hours takes off 2, and under 2 hours takes off 4. If there are two windows, the longer one is rated. The launch call is yours.</li>
 <li>Beach fishing: starts at 4. High tide near dawn or dusk adds 2 and the days around new moon add 2 or 4. Wind above 15 knots or sea above 1.5 m brings it down.</li>
-<li>Swimming and diving start at 10 and drop for sea, wind and long swell. Camping drops for gusts, rain and cold nights.</li>
+<li>Swimming starts at 10. Air under 22, 19 or 16° takes off 1, 2 or 4, and so does sea temperature under 19, 17 or 15° and wind above 10, 15 or 20 knots. Waves above 0.5 m take off 2, and above 1.0 m take off 4.</li>
+<li>Diving starts at 10 and drops for sea, wind and long swell. Camping drops for gusts, rain and cold nights.</li>
 <li>Thunder, gusts of 34 knots, heavy rain in the last 3 days (swimming and diving), or sea of 3.0 m for surfing, 2.5 m for boat or beach fishing and above 1.5 m for swimming and diving bring a rating down to 1, with the reason in red.</li>
 <li>Where forecasts disagree, the higher wind and sea are used.</li></ul>
 <p><b>Where the numbers come from</b></p>
