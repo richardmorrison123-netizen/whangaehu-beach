@@ -2,7 +2,7 @@
 const LIMITS={
  stop:{gust:34,surfSea:3.0,beachSea:2.5,boatSea:2.5,swimSea:1.5,heavyRain:25},
  surf:{size:[[1.8001,3],[1.2,4],[.9,3],[.6,2],[.4,1]],longPeriod:11,shortPeriod:7,strong:2.0,windOk:5,onshoreBad:10,windBad:20},
- // Boat fishing: 5 points (rated 10), less the off points below. Each point is 2 on the 1 to 10 scale.
+ // Boating: 5 points (rated 10), less the off points below. Each point is 2 on the 1 to 10 scale.
  fish:{wind:[10,15,20],gust:[15,20,25],sea:[1,1.5,2],off:[1,2,3],hours:[2,4],shortOff:[2,1]},
  beach:{start:2,duskMinutes:65,wind:[15,20],sea:1.5},
  // Swimming starts at 10. Points off are on the 1 to 10 scale. Air and water count when below the figure.
@@ -105,7 +105,7 @@ function world(fc,EX){
    const left=hrs.filter(q=>q.y>N+15*6e4),pool=left.length?left:hrs,v=q=>q.s==null?-2:q.stop?-1:q.s,b=max(pool.map(v));let run=[],best=[];pool.forEach(q=>{if(v(q)===b){run.push(q);if(run.length>best.length)best=run}else run=[]});
    const m=best[best.length>>1];d.a[a]={...m,x:best[0].x,y:best.at(-1).y,over:!left.length}}
   d.a.camp={x:t0,y:t0+D,s:null,...(S.camp(Math.max(t0,Math.min(N,t0+18*H)),t0+D+5*H,d)||S.camp(Math.max(t0,Math.min(N,t0+18*H)),t0+D-H,d))};
-  // Boat fishing: 2 h either side of low tide, 8 am to 6 pm. A rating only, the family decides at the beach.
+  // Boating: 2 h either side of low tide, 8 am to 6 pm. A rating only, the family decides at the beach.
   const lw=EX.filter(e=>!e.k&&e.t>t0-3*H&&e.t<t0+D+3*H).map(e=>[Math.max(e.t-2*H,t0+8*H),Math.min(e.t+2*H,t0+18*H)]).filter(x=>x[1]-x[0]>=H/4);
   d.w.fish=lw;put('fish',lw.map(([x,y])=>{const c=cond(x,y),hrs=(y-x)/H;return{x,y,hrs,c,s:null,...(c&&S.fish(c,hrs))}}));
   d.hr=[...Array(24).keys()].map(i=>({t:t0+i*H,...by[t0+i*H]}));
