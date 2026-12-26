@@ -1,4 +1,4 @@
-const $=i=>document.getElementById(i),TOP=['surf','fish','swim','dive','camp'],A=[...TOP,'beach'],NAME={surf:'Surf',fish:'Boat fishing',beach:'Beach fishing',swim:'Swim',dive:'Dive',camp:'Camp'};
+const $=i=>document.getElementById(i),TOP=['surf','fish','swim','dive','camp'],A=[...TOP,'beach'],NAME={surf:'Surf',fish:'Boat fishing',beach:'Surfcasting',swim:'Swim',dive:'Dive',camp:'Camp'};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const EX=tides($('tides').textContent),S0=JSON.parse($('snap').textContent),now=()=>nz(Date.now());
 const SNAP={at:S0.at,src:S0.src,gustEst:S0.gustEst,rows:S0.rows.temp.map((_,i)=>{const r={t:S0.t0+i*H};KEYS.forEach(k=>r[k]=S0.rows[k][i]);return r})};

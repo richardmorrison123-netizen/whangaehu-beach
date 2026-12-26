@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en-NZ"><head><meta charset="utf-8">
 <title>Whangaehu Beach today</title>
-<meta name="claude:search" content="A phone-sized beach conditions app for Whangaehu Beach. It rates surfing, boat fishing, beach fishing, swimming, diving and camping from 1 to 10 for each day, over a day chart of tide, daylight, wind and swell that can show one activity at a time, with the wind, sea, tide and low tide launch window behind each rating. Bright yellow sky, teal sea. Also known as a surf report, fishing forecast, tide chart or beach dashboard.">
+<meta name="claude:search" content="A phone-sized beach conditions app for Whangaehu Beach. It rates surfing, boat fishing, surfcasting, swimming, diving and camping from 1 to 10 for each day, over a day chart of tide, daylight, wind and swell that can show one activity at a time, with the wind, sea, tide and low tide launch window behind each rating. Bright yellow sky, teal sea. Also known as a surf report, fishing forecast, tide chart or beach dashboard.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Whangaehu">
 <meta name="theme-color" content="#ffc93c">
@@ -55,7 +55,7 @@ details li{margin-bottom:8px}ul{padding-left:20px;margin:6px 0}
 a{color:inherit}
 .beach{border:0}.k{color:var(--soft);font-size:15px;margin:14px 0 0}.st{grid-column:2/-1;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:8px;margin:6px 0 0}.st .n{font-size:22px;text-align:left}.seg{display:flex;flex:none;gap:6px;justify-content:flex-end}#pick{margin-top:8px}.seg div{display:flex;border:2px solid var(--ink);border-radius:10px;overflow:hidden}.seg button{border:0;background:none;color:var(--ink);font:600 15px Barlow,system-ui,sans-serif;min-width:40px;height:42px;padding:0 8px;cursor:pointer}.seg button[aria-pressed=true]{background:var(--ink);color:var(--sky)}.seg button:focus-visible{outline-offset:-5px}</style></head><body>
 <header><div class="w"><div class="top"><div>Whangaehu Beach<small id="src" role="status">Loading forecast</small></div><div id="units" class="seg"><div role="group" aria-label="Height units"><button id="um" data-k="ft" data-v="0">m</button><button id="uf" data-k="ft" data-v="1">ft</button></div><div role="group" aria-label="Wind units"><button id="uk" data-k="kph" data-v="0">knots</button><button id="uh" data-k="kph" data-v="1">kph</button></div></div></div>
-<div id="pick" class="seg" role="group" aria-label="Show one activity on the chart"><div><button id="p-surf" data-a="surf" aria-pressed="false">Surf</button><button id="p-fish" data-a="fish" aria-pressed="false">Fish</button><button id="p-swim" data-a="swim" aria-pressed="false">Swim</button><button id="p-dive" data-a="dive" aria-pressed="false">Dive</button><button id="p-camp" data-a="camp" aria-pressed="false">Camp</button><button id="p-beach" data-a="beach" aria-pressed="false">Beach fishing</button></div></div>
+<div id="pick" class="seg" role="group" aria-label="Show one activity on the chart"><div><button id="p-surf" data-a="surf" aria-pressed="false">Surf</button><button id="p-fish" data-a="fish" aria-pressed="false">Fish</button><button id="p-swim" data-a="swim" aria-pressed="false">Swim</button><button id="p-dive" data-a="dive" aria-pressed="false">Dive</button><button id="p-camp" data-a="camp" aria-pressed="false">Camp</button><button id="p-beach" data-a="beach" aria-pressed="false">Surfcasting</button></div></div>
 <h1 id="head">Today</h1><p id="when"></p><dl id="rates" aria-label="Ratings out of 10"></dl><p id="why"></p><p id="read">Slide along the chart to see any time.</p></div>
 <svg id="scene" role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="1439" aria-valuenow="720"></svg></header>
 <div class="sea"><div id="days" role="group" aria-label="Choose a day"></div></div>
@@ -69,15 +69,15 @@ a{color:inherit}
 <p>Each rating runs from 1 to 10 and covers the best window of the day for that activity. The app does not pick for you. The limits below are in metres and knots.</p>
 <p><b>From your charts</b></p><ul>
 <li>Surf is best around half tide on the incoming, with an east or south swell. The app uses 1 hour either side.</li>
-<li>Beach fishing is best from 2 hours before high tide to 1 hour after.</li>
+<li>Surfcasting is best from 2 hours before high tide to 1 hour after.</li>
 <li>Boat fishing is the main fishing rating. It covers 2 hours either side of low tide, between 8 am and 6 pm, for launching off the beach.</li></ul>
 <p><b>Guesses waiting for the family to confirm</b></p><ul>
 <li>Surf: 1.2 to 1.8 m of swell rates highest. A period of 11 seconds or more adds to it. Under 7 seconds, wind that is not offshore, or swell from elsewhere brings it down.</li>
 <li>Boat fishing: starts at 10. It drops by 2, 4 or 6 as wind passes 10, 15 and 20 knots or gusts pass 15, 20 and 25, and again as swell passes 1.0, 1.5 and 2.0 m. A window under 4 hours takes off 2, and under 2 hours takes off 4. If there are two windows, the longer one is rated. The launch call is yours.</li>
-<li>Beach fishing: starts at 4. High tide near dawn or dusk adds 2 and the days around new moon add 2 or 4. Wind above 15 knots or swell above 1.5 m brings it down.</li>
+<li>Surfcasting: starts at 4. High tide near dawn or dusk adds 2 and the days around new moon add 2 or 4. Wind above 15 knots or swell above 1.5 m brings it down.</li>
 <li>Swimming starts at 10. Air under 22, 19 or 16° takes off 1, 2 or 4, and so does sea temperature under 19, 17 or 15° and wind above 10, 15 or 20 knots. Swell above 0.5 m take off 2, and above 1.0 m take off 4.</li>
 <li>Diving starts at 10 and drops for swell, wind and long periods. Camping drops for gusts, rain and cold nights.</li>
-<li>Thunder, gusts of 34 knots, heavy rain in the last 3 days (swimming and diving), or swell of 3.0 m for surfing, 2.5 m for boat or beach fishing and above 1.5 m for swimming and diving bring a rating down to 1, with the reason in red.</li>
+<li>Thunder, gusts of 34 knots, heavy rain in the last 3 days (swimming and diving), or swell of 3.0 m for surfing, 2.5 m for boat fishing or surfcasting and above 1.5 m for swimming and diving bring a rating down to 1, with the reason in red.</li>
 <li>Forecasts often disagree on swell height. Surf shows the range and is rated on its lower figure. Everything else uses the higher figure, to be cautious. Wind uses the higher figure too.</li></ul>
 <p><b>Where the numbers come from</b></p>
 <p id="prov"></p><p>Swell is forecast for open water about 13 km from the beach, so the waves you see breaking can be bigger or smaller. Tides are LINZ predictions for Napier adjusted to Cape Turnagain, good to about 15 minutes. Not for navigation.</p>
@@ -204,7 +204,7 @@ function world(fc,EX){
   return d}
  return{day,S,cond}}
 
-const $=i=>document.getElementById(i),TOP=['surf','fish','swim','dive','camp'],A=[...TOP,'beach'],NAME={surf:'Surf',fish:'Boat fishing',beach:'Beach fishing',swim:'Swim',dive:'Dive',camp:'Camp'};
+const $=i=>document.getElementById(i),TOP=['surf','fish','swim','dive','camp'],A=[...TOP,'beach'],NAME={surf:'Surf',fish:'Boat fishing',beach:'Surfcasting',swim:'Swim',dive:'Dive',camp:'Camp'};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const EX=tides($('tides').textContent),S0=JSON.parse($('snap').textContent),now=()=>nz(Date.now());
 const SNAP={at:S0.at,src:S0.src,gustEst:S0.gustEst,rows:S0.rows.temp.map((_,i)=>{const r={t:S0.t0+i*H};KEYS.forEach(k=>r[k]=S0.rows[k][i]);return r})};
