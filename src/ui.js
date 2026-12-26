@@ -1,4 +1,4 @@
-const $=i=>document.getElementById(i),TOP=['surf','fish','swim','dive','camp'],A=[...TOP,'beach'],NAME={surf:'Surf',fish:'Boating',beach:'Surfcasting',swim:'Swim',dive:'Dive',camp:'Camp'};
+const $=i=>document.getElementById(i),TOP=['surf','fish','swim','dive','camp'],A=[...TOP,'beach'],NAME={surf:'Surf',fish:'Boat',beach:'Surfcast',swim:'Swim',dive:'Dive',camp:'Camp'};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const EX=tides($('tides').textContent),S0=JSON.parse($('snap').textContent),now=()=>nz(Date.now());
 const SNAP={at:S0.at,src:S0.src,gustEst:S0.gustEst,rows:S0.rows.temp.map((_,i)=>{const r={t:S0.t0+i*H};KEYS.forEach(k=>r[k]=S0.rows[k][i]);return r})};
@@ -15,7 +15,7 @@ function draw(){
  $('src').textContent=isLive?'Live, updated '+tm(fc.at):'Not live: forecast from '+(age<1&&Math.floor(fc.at/D)*D===T0()?'':fmt(fc.at,{day:'numeric',month:'short'})+', ')+tm(fc.at);
  $('head').textContent=nm;$('when').textContent=fmt(d.t0,near?{weekday:'long',day:'numeric',month:'long'}:{day:'numeric',month:'long'})+'. Ratings out of 10.';
  $('rates').innerHTML=TOP.map(a=>`<div><dt>${NAME[a]}</dt><dd>${num(d.a[a])}</dd></div>`).join('');
- $('days').innerHTML=DAYS.map((x,i)=>{const q=!known(x)?'Tides only':`Surf ${num(x.a.surf)}<br>Boating ${num(x.a.fish)}`;return`<button id="d${i}" aria-pressed="${i===sel}">${i===0?'Today':fmt(x.t0,{weekday:'short'})}<b>${fmt(x.t0,{day:'numeric'})}</b>${q}</button>`}).join('');
+ $('days').innerHTML=DAYS.map((x,i)=>{const q=!known(x)?'Tides only':`Surf ${num(x.a.surf)}<br>Boat ${num(x.a.fish)}`;return`<button id="d${i}" aria-pressed="${i===sel}">${i===0?'Today':fmt(x.t0,{weekday:'short'})}<b>${fmt(x.t0,{day:'numeric'})}</b>${q}</button>`}).join('');
  $('sh').textContent=near?nm+'’s ratings':nm+' ratings';
  $('acts').innerHTML=A.map(a=>{const x=d.a[a],n=rating(x),why=x.none?a==='fish'?'No low tide window between 8 am and 6 pm':'No daylight window at the right tide':x.s==null?'No rating: a needed forecast is missing':x.why,st=x.stats?`<dl class="st">${x.stats.map(q=>`<div><dt>${q[0]}</dt><dd class="n">${q[1]}</dd></div>`).join('')}</dl>`:'',
   // A warning that repeats the start of the reason is shown once
@@ -34,7 +34,7 @@ function draw(){
  +row('Water',v.sst==null?'No forecast':Math.round(v.sst)+'°','at the surface')
  +row('Sun',tm(d.sr),'sets '+tm(d.ss))+row('Moon',d.moon.name,Math.round((1-Math.cos(2*Math.PI*d.moon.p))*50)+'% lit');
  const F=DAYS.filter(known),bar=(x,a)=>{const q=rating(x.a[a]);return q==null?'<span>No rating</span>':a==='surf'?`<i class="s" style="width:${q*8.5}%"></i><span>${q}</span>`:`<span>${q}</span><i class="f" style="width:${q*8.5}%"></i>`};
- $('mirror').innerHTML='<strong>Boating</strong><span></span><strong>Surf</strong>'+F.map(x=>`<div class="l">${bar(x,'fish')}</div><button data-i="${DAYS.indexOf(x)}">${fmt(x.t0,{weekday:'short'})} ${fmt(x.t0,{day:'numeric'})}</button><div>${bar(x,'surf')}</div>`).join('')+'<em>Out of 10. Tap a day to see the conditions.</em>';
+ $('mirror').innerHTML='<strong>Boat</strong><span></span><strong>Surf</strong>'+F.map(x=>`<div class="l">${bar(x,'fish')}</div><button data-i="${DAYS.indexOf(x)}">${fmt(x.t0,{weekday:'short'})} ${fmt(x.t0,{day:'numeric'})}</button><div>${bar(x,'surf')}</div>`).join('')+'<em>Out of 10. Tap a day to see the conditions.</em>';
  $('prov').textContent=(isLive?'Live now. ':'This copy could not reach live data, so it is showing a saved forecast. ')+'Waves are the GFS and ECMWF models from Open-Meteo. '+(fc.src==='met'?'Weather is from MET Norway, which gives no gusts here, so gusts are the average wind plus 50%. It also gives no past rain, so the heavy rain warning is only partly checked.':'Weather is from Open-Meteo.');
  scene(d);$('hs').textContent='Highest swell, '+(UNIT.ft?'feet':'metres');$('hw').textContent='Highest wind, with gusts above, '+(UNIT.kph?'kph':'knots');
  const cv=(k,u)=>x=>x.v[k]&&x.v[k].map(u);bars('cs',F,cv('sea',len),null,UNIT.ft?10:3.2,UNIT.ft?3:1,x=>x.toFixed(1));bars('cw',F,cv('wind',spd),cv('gust',spd),UNIT.kph?60:30,UNIT.kph?20:10,Math.round)}
@@ -44,16 +44,15 @@ const COL=a=>`var(--${a})`;
 const tideAt=t=>{for(let i=1;i<EX.length;i++)if(EX[i].t>=t&&EX[i-1].t<=t){const a=EX[i-1],b=EX[i];return{h:a.h+(b.h-a.h)*(1-Math.cos(Math.PI*(t-a.t)/(b.t-a.t)))/2,up:b.k}}return{h:.9,up:1}};
 const barTime=(a,b)=>span(a,b).replace(/:00/g,'');
 function scene(d){
- const el=$('scene'),W=el.clientWidth,G=W<600?92:120,X=t=>G+(t-d.t0)/D*(W-G),list=only?[only]:A,S0=10+list.length*26,Y=h=>S0+126-h/1.9*62,TB=S0+184,row=50,Ht=TB+2*row+26,end=d.t0+D;
+ const el=$('scene'),W=el.clientWidth,G=W<600?92:120,X=t=>G+(t-d.t0)/D*(W-G),list=only?[only]:A.filter(a=>a!=='camp'),S0=10+list.length*26,Y=h=>S0+126-h/1.9*62,TB=S0+184,row=50,Ht=TB+2*row+26,end=d.t0+D;
  el.style.height=Ht+'px';el.setAttribute('viewBox',`0 0 ${W} ${Ht}`);
  const N=now(),today=N>=d.t0&&N<end,sr=X(d.sr),ss=X(d.ss),tx=(x,y,s,o='')=>`<text x="${x}" y="${y}" ${o}>${s}</text>`;
  let p='';const from=d.t0-G/(W-G)*D;for(let i=0;i<=120;i++){const t=from+(end-from)*i/120;p+=(i?'L':'M')+X(t).toFixed(1)+' '+Y(tideAt(t).h).toFixed(1)}
  let g=`<rect width="${W}" height="${Ht}" fill="var(--sky)"/><rect width="${sr}" height="${TB}" fill="var(--night)"/><rect x="${ss}" width="${W-ss}" height="${TB}" fill="var(--night)"/>`;
  let bars='',cols='';
- list.forEach((a,i)=>{const y=10+i*26,c=COL(a),x=d.a[a],camp=a==='camp',all=camp?[x]:d.all[a]||[x];
+ list.forEach((a,i)=>{const y=10+i*26,c=COL(a),x=d.a[a],all=d.all[a]||[x];
   bars+=tx(12,y+15,NAME[a]);
   if(x.none){bars+=tx(G,y+15,'No window today');return}
-  if(camp){bars+=`<rect x="${G}" y="${y}" width="${W-G}" height="20" fill="${c}"/>`+tx((G+W)/2,y+15,`${num(x)}, all day and night`,'class="v" text-anchor="middle"');return}
   all.forEach(q=>{const best=q.x===x.x,x1=Math.max(G,X(q.x)),x2=Math.min(W,X(q.y));if(x2<=G||x1>=W)return;const w=Math.max(18,x2-x1),l=Math.min(x1,W-w),op=x.over?.45:best?1:.6;
    if(['surf','fish','beach'].includes(a)&&best&&!x.over)cols+=`<path d="M${x1} ${y+20}H${x2}V${TB}H${x1}Z" fill="${c}" opacity="${only?.28:.16}"/>`;
    bars+=`<rect x="${l}" y="${y}" width="${w}" height="20" rx="4" fill="${c}" opacity="${op}"/>`+tx(l+w/2,y+15,num(q),'class="v" text-anchor="middle"');
@@ -77,7 +76,7 @@ function scene(d){
  if(today){const x=X(N),r=x>W-60;g+=`<path d="M${x} ${S0}V${Y(tideAt(N).h)}" stroke="var(--ink)" stroke-width="2" stroke-dasharray="3 4"/>`+tx(x+(r?-5:5),S0+10,'Now',r?'text-anchor="end"':'')}
  g+='<g id="cur"></g>';
  el.innerHTML=g;geo={d,W,G,S0,Ht};
- el.setAttribute('aria-label','Time of day. '+list.filter(a=>!d.a[a].none).map(a=>`${NAME[a]} ${num(d.a[a])} out of 10${a==='camp'?'':', '+span(d.a[a].x,d.a[a].y)}`).join('. '));
+ el.setAttribute('aria-label','Time of day. '+list.filter(a=>!d.a[a].none).map(a=>`${NAME[a]} ${num(d.a[a])} out of 10, ${span(d.a[a].x,d.a[a].y)}`).join('. '));
  if(cur!=null&&(cur<d.t0||cur>=end))cur=null;readout()}
 function readout(){
  const{d,W,G,Ht}=geo;if(cur==null){$('read').textContent='Slide along the chart to see any time.';$('cur').innerHTML='';$('scene').setAttribute('aria-valuetext','No time chosen');return}

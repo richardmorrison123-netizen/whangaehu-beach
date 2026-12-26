@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en-NZ"><head><meta charset="utf-8">
 <title>Whangaehu Beach today</title>
-<meta name="claude:search" content="A phone-sized beach conditions app for Whangaehu Beach. It rates surfing, boating, surfcasting, swimming, diving and camping from 1 to 10 for each day, over a day chart of tide, daylight, wind and swell that can show one activity at a time, with the wind, sea, tide and low tide launch window behind each rating. Bright yellow sky, teal sea. Also known as a surf report, fishing forecast, tide chart or beach dashboard.">
+<meta name="claude:search" content="A phone-sized beach conditions app for Whangaehu Beach. It rates surfing, boating, surfcasting, swimming, diving and camping from 1 to 10 for each day, over a day chart of tide, daylight, wind and swell that can show one activity at a time (not camping), with the wind, sea, tide and low tide launch window behind each rating. Bright yellow sky, teal sea. Also known as a surf report, fishing forecast, tide chart or beach dashboard.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Whangaehu">
 <meta name="theme-color" content="#ffc93c">
@@ -55,7 +55,7 @@ details li{margin-bottom:8px}ul{padding-left:20px;margin:6px 0}
 a{color:inherit}
 .beach{border:0}.k{color:var(--soft);font-size:15px;margin:14px 0 0}.st{grid-column:2/-1;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:8px;margin:6px 0 0}.st .n{font-size:22px;text-align:left}.seg{display:flex;flex:none;gap:6px;justify-content:flex-end}#pick{margin-top:8px}.seg div{display:flex;border:2px solid var(--ink);border-radius:10px;overflow:hidden}.seg button{border:0;background:none;color:var(--ink);font:600 15px Barlow,system-ui,sans-serif;min-width:40px;height:42px;padding:0 8px;cursor:pointer}.seg button[aria-pressed=true]{background:var(--ink);color:var(--sky)}.seg button:focus-visible{outline-offset:-5px}@media(max-width:389px){#pick div{flex:1}#pick button{padding:0 3px;flex:auto;font-size:14px}}</style></head><body>
 <header><div class="w"><div class="top"><div>Whangaehu Beach<small id="src" role="status">Loading forecast</small></div><div id="units" class="seg"><div role="group" aria-label="Height units"><button id="um" data-k="ft" data-v="0">m</button><button id="uf" data-k="ft" data-v="1">ft</button></div><div role="group" aria-label="Wind units"><button id="uk" data-k="kph" data-v="0">knots</button><button id="uh" data-k="kph" data-v="1">kph</button></div></div></div>
-<div id="pick" class="seg" role="group" aria-label="Show one activity on the chart"><div><button id="p-surf" data-a="surf" aria-pressed="false">Surf</button><button id="p-fish" data-a="fish" aria-pressed="false">Boating</button><button id="p-swim" data-a="swim" aria-pressed="false">Swim</button><button id="p-dive" data-a="dive" aria-pressed="false">Dive</button><button id="p-camp" data-a="camp" aria-pressed="false">Camp</button><button id="p-beach" data-a="beach" aria-pressed="false">Surfcasting</button></div></div>
+<div id="pick" class="seg" role="group" aria-label="Show one activity on the chart"><div><button id="p-surf" data-a="surf" aria-pressed="false">Surf</button><button id="p-fish" data-a="fish" aria-pressed="false">Boat</button><button id="p-swim" data-a="swim" aria-pressed="false">Swim</button><button id="p-dive" data-a="dive" aria-pressed="false">Dive</button><button id="p-beach" data-a="beach" aria-pressed="false">Surfcast</button></div></div>
 <h1 id="head">Today</h1><p id="when"></p><dl id="rates" aria-label="Ratings out of 10"></dl><p id="why"></p><p id="read">Slide along the chart to see any time.</p></div>
 <svg id="scene" role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="1439" aria-valuenow="720"></svg></header>
 <div class="sea"><div id="days" role="group" aria-label="Choose a day"></div></div>
@@ -63,21 +63,21 @@ a{color:inherit}
 <section><h2 id="sh">Ratings</h2><div id="acts"></div>
 <p class="safe">These are a guide, not a safety clearance. Check for MetService warnings, which this app cannot see, and look at the water before anyone goes in or launches. Dive with a buddy, one up and one down.</p></section>
 <section><h2 id="ch">Conditions</h2><dl id="cond"></dl></section>
-<section><h2>Boating and surf ahead</h2><div id="mirror" class="m"></div></section>
+<section><h2>Boat and surf ahead</h2><div id="mirror" class="m"></div></section>
 <section><h2>Swell and wind ahead</h2><div class="two"><div><h3 id="hs">Highest swell</h3><svg class="c" id="cs" role="img" aria-label="Highest swell by day"></svg></div><div><h3 id="hw">Highest wind</h3><svg class="c" id="cw" role="img" aria-label="Wind and gusts by day"></svg></div></div></section>
 <details><summary>How the ratings work</summary>
 <p>Each rating runs from 1 to 10 and covers the best window of the day for that activity. The app does not pick for you. The limits below are in metres and knots.</p>
 <p><b>From your charts</b></p><ul>
 <li>Surf is best around half tide on the incoming, with an east or south swell. The app uses 1 hour either side.</li>
-<li>Surfcasting is best from 2 hours before high tide to 1 hour after.</li>
-<li>Boating means fishing from the boat. It covers 2 hours either side of low tide, between 8 am and 6 pm, for launching off the beach.</li></ul>
+<li>Surfcast is best from 2 hours before high tide to 1 hour after.</li>
+<li>Boat means fishing from the boat. It covers 2 hours either side of low tide, between 8 am and 6 pm, for launching off the beach.</li></ul>
 <p><b>Guesses waiting for the family to confirm</b></p><ul>
 <li>Surf: 1.2 to 1.8 m of swell rates highest. A period of 11 seconds or more adds to it. Under 7 seconds, wind that is not offshore, or swell from elsewhere brings it down.</li>
-<li>Boating: starts at 10. It drops by 2, 4 or 6 as wind passes 10, 15 and 20 knots or gusts pass 15, 20 and 25, and again as swell passes 1.0, 1.5 and 2.0 m. A window under 4 hours takes off 2, and under 2 hours takes off 4. If there are two windows, the longer one is rated. The launch call is yours.</li>
-<li>Surfcasting: starts at 4. High tide near dawn or dusk adds 2 and the days around new moon add 2 or 4. Wind above 15 knots or swell above 1.5 m brings it down.</li>
+<li>Boat: starts at 10. It drops by 2, 4 or 6 as wind passes 10, 15 and 20 knots or gusts pass 15, 20 and 25, and again as swell passes 1.0, 1.5 and 2.0 m. A window under 4 hours takes off 2, and under 2 hours takes off 4. If there are two windows, the longer one is rated. The launch call is yours.</li>
+<li>Surfcast: starts at 4. High tide near dawn or dusk adds 2 and the days around new moon add 2 or 4. Wind above 15 knots or swell above 1.5 m brings it down.</li>
 <li>Swimming starts at 10. Air under 22, 19 or 16° takes off 1, 2 or 4, and so does sea temperature under 19, 17 or 15° and wind above 10, 15 or 20 knots. Swell above 0.5 m take off 2, and above 1.0 m take off 4.</li>
 <li>Diving starts at 10 and drops for swell, wind and long periods. Camping drops for gusts, rain and cold nights.</li>
-<li>Thunder, gusts of 34 knots, heavy rain in the last 3 days (swimming and diving), or swell of 3.0 m for surfing, 2.5 m for boating or surfcasting and above 1.5 m for swimming and diving bring a rating down to 1, with the reason in red.</li>
+<li>Thunder, gusts of 34 knots, heavy rain in the last 3 days (swimming and diving), or swell of 3.0 m for surfing, 2.5 m for boat or surfcast and above 1.5 m for swimming and diving bring a rating down to 1, with the reason in red.</li>
 <li>Forecasts often disagree on swell height. Surf shows the range and is rated on its lower figure. Everything else uses the higher figure, to be cautious. Wind uses the higher figure too.</li></ul>
 <p><b>Where the numbers come from</b></p>
 <p id="prov"></p><p>Swell is forecast for open water about 13 km from the beach, so the waves you see breaking can be bigger or smaller. Tides are LINZ predictions for Napier adjusted to Cape Turnagain, good to about 15 minutes. Not for navigation.</p>
@@ -92,7 +92,7 @@ a{color:inherit}
 const LIMITS={
  stop:{gust:34,surfSea:3.0,beachSea:2.5,boatSea:2.5,swimSea:1.5,heavyRain:25},
  surf:{size:[[1.8001,3],[1.2,4],[.9,3],[.6,2],[.4,1]],longPeriod:11,shortPeriod:7,strong:2.0,windOk:5,onshoreBad:10,windBad:20},
- // Boating: 5 points (rated 10), less the off points below. Each point is 2 on the 1 to 10 scale.
+ // Boat fishing: 5 points (rated 10), less the off points below. Each point is 2 on the 1 to 10 scale.
  fish:{wind:[10,15,20],gust:[15,20,25],sea:[1,1.5,2],off:[1,2,3],hours:[2,4],shortOff:[2,1]},
  beach:{start:2,duskMinutes:65,wind:[15,20],sea:1.5},
  // Swimming starts at 10. Points off are on the 1 to 10 scale. Air and water count when below the figure.
@@ -195,7 +195,7 @@ function world(fc,EX){
    const left=hrs.filter(q=>q.y>N+15*6e4),pool=left.length?left:hrs,v=q=>q.s==null?-2:q.stop?-1:q.s,b=max(pool.map(v));let run=[],best=[];pool.forEach(q=>{if(v(q)===b){run.push(q);if(run.length>best.length)best=run}else run=[]});
    const m=best[best.length>>1];d.a[a]={...m,x:best[0].x,y:best.at(-1).y,over:!left.length}}
   d.a.camp={x:t0,y:t0+D,s:null,...(S.camp(Math.max(t0,Math.min(N,t0+18*H)),t0+D+5*H,d)||S.camp(Math.max(t0,Math.min(N,t0+18*H)),t0+D-H,d))};
-  // Boating: 2 h either side of low tide, 8 am to 6 pm. A rating only, the family decides at the beach.
+  // Boat fishing: 2 h either side of low tide, 8 am to 6 pm. A rating only, the family decides at the beach.
   const lw=EX.filter(e=>!e.k&&e.t>t0-3*H&&e.t<t0+D+3*H).map(e=>[Math.max(e.t-2*H,t0+8*H),Math.min(e.t+2*H,t0+18*H)]).filter(x=>x[1]-x[0]>=H/4);
   d.w.fish=lw;put('fish',lw.map(([x,y])=>{const c=cond(x,y),hrs=(y-x)/H;return{x,y,hrs,c,s:null,...(c&&S.fish(c,hrs))}}));
   d.hr=[...Array(24).keys()].map(i=>({t:t0+i*H,...by[t0+i*H]}));
@@ -204,7 +204,7 @@ function world(fc,EX){
   return d}
  return{day,S,cond}}
 
-const $=i=>document.getElementById(i),TOP=['surf','fish','swim','dive','camp'],A=[...TOP,'beach'],NAME={surf:'Surf',fish:'Boating',beach:'Surfcasting',swim:'Swim',dive:'Dive',camp:'Camp'};
+const $=i=>document.getElementById(i),TOP=['surf','fish','swim','dive','camp'],A=[...TOP,'beach'],NAME={surf:'Surf',fish:'Boat',beach:'Surfcast',swim:'Swim',dive:'Dive',camp:'Camp'};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const EX=tides($('tides').textContent),S0=JSON.parse($('snap').textContent),now=()=>nz(Date.now());
 const SNAP={at:S0.at,src:S0.src,gustEst:S0.gustEst,rows:S0.rows.temp.map((_,i)=>{const r={t:S0.t0+i*H};KEYS.forEach(k=>r[k]=S0.rows[k][i]);return r})};
@@ -221,7 +221,7 @@ function draw(){
  $('src').textContent=isLive?'Live, updated '+tm(fc.at):'Not live: forecast from '+(age<1&&Math.floor(fc.at/D)*D===T0()?'':fmt(fc.at,{day:'numeric',month:'short'})+', ')+tm(fc.at);
  $('head').textContent=nm;$('when').textContent=fmt(d.t0,near?{weekday:'long',day:'numeric',month:'long'}:{day:'numeric',month:'long'})+'. Ratings out of 10.';
  $('rates').innerHTML=TOP.map(a=>`<div><dt>${NAME[a]}</dt><dd>${num(d.a[a])}</dd></div>`).join('');
- $('days').innerHTML=DAYS.map((x,i)=>{const q=!known(x)?'Tides only':`Surf ${num(x.a.surf)}<br>Boating ${num(x.a.fish)}`;return`<button id="d${i}" aria-pressed="${i===sel}">${i===0?'Today':fmt(x.t0,{weekday:'short'})}<b>${fmt(x.t0,{day:'numeric'})}</b>${q}</button>`}).join('');
+ $('days').innerHTML=DAYS.map((x,i)=>{const q=!known(x)?'Tides only':`Surf ${num(x.a.surf)}<br>Boat ${num(x.a.fish)}`;return`<button id="d${i}" aria-pressed="${i===sel}">${i===0?'Today':fmt(x.t0,{weekday:'short'})}<b>${fmt(x.t0,{day:'numeric'})}</b>${q}</button>`}).join('');
  $('sh').textContent=near?nm+'’s ratings':nm+' ratings';
  $('acts').innerHTML=A.map(a=>{const x=d.a[a],n=rating(x),why=x.none?a==='fish'?'No low tide window between 8 am and 6 pm':'No daylight window at the right tide':x.s==null?'No rating: a needed forecast is missing':x.why,st=x.stats?`<dl class="st">${x.stats.map(q=>`<div><dt>${q[0]}</dt><dd class="n">${q[1]}</dd></div>`).join('')}</dl>`:'',
   // A warning that repeats the start of the reason is shown once
@@ -240,7 +240,7 @@ function draw(){
  +row('Water',v.sst==null?'No forecast':Math.round(v.sst)+'°','at the surface')
  +row('Sun',tm(d.sr),'sets '+tm(d.ss))+row('Moon',d.moon.name,Math.round((1-Math.cos(2*Math.PI*d.moon.p))*50)+'% lit');
  const F=DAYS.filter(known),bar=(x,a)=>{const q=rating(x.a[a]);return q==null?'<span>No rating</span>':a==='surf'?`<i class="s" style="width:${q*8.5}%"></i><span>${q}</span>`:`<span>${q}</span><i class="f" style="width:${q*8.5}%"></i>`};
- $('mirror').innerHTML='<strong>Boating</strong><span></span><strong>Surf</strong>'+F.map(x=>`<div class="l">${bar(x,'fish')}</div><button data-i="${DAYS.indexOf(x)}">${fmt(x.t0,{weekday:'short'})} ${fmt(x.t0,{day:'numeric'})}</button><div>${bar(x,'surf')}</div>`).join('')+'<em>Out of 10. Tap a day to see the conditions.</em>';
+ $('mirror').innerHTML='<strong>Boat</strong><span></span><strong>Surf</strong>'+F.map(x=>`<div class="l">${bar(x,'fish')}</div><button data-i="${DAYS.indexOf(x)}">${fmt(x.t0,{weekday:'short'})} ${fmt(x.t0,{day:'numeric'})}</button><div>${bar(x,'surf')}</div>`).join('')+'<em>Out of 10. Tap a day to see the conditions.</em>';
  $('prov').textContent=(isLive?'Live now. ':'This copy could not reach live data, so it is showing a saved forecast. ')+'Waves are the GFS and ECMWF models from Open-Meteo. '+(fc.src==='met'?'Weather is from MET Norway, which gives no gusts here, so gusts are the average wind plus 50%. It also gives no past rain, so the heavy rain warning is only partly checked.':'Weather is from Open-Meteo.');
  scene(d);$('hs').textContent='Highest swell, '+(UNIT.ft?'feet':'metres');$('hw').textContent='Highest wind, with gusts above, '+(UNIT.kph?'kph':'knots');
  const cv=(k,u)=>x=>x.v[k]&&x.v[k].map(u);bars('cs',F,cv('sea',len),null,UNIT.ft?10:3.2,UNIT.ft?3:1,x=>x.toFixed(1));bars('cw',F,cv('wind',spd),cv('gust',spd),UNIT.kph?60:30,UNIT.kph?20:10,Math.round)}
@@ -250,16 +250,15 @@ const COL=a=>`var(--${a})`;
 const tideAt=t=>{for(let i=1;i<EX.length;i++)if(EX[i].t>=t&&EX[i-1].t<=t){const a=EX[i-1],b=EX[i];return{h:a.h+(b.h-a.h)*(1-Math.cos(Math.PI*(t-a.t)/(b.t-a.t)))/2,up:b.k}}return{h:.9,up:1}};
 const barTime=(a,b)=>span(a,b).replace(/:00/g,'');
 function scene(d){
- const el=$('scene'),W=el.clientWidth,G=W<600?92:120,X=t=>G+(t-d.t0)/D*(W-G),list=only?[only]:A,S0=10+list.length*26,Y=h=>S0+126-h/1.9*62,TB=S0+184,row=50,Ht=TB+2*row+26,end=d.t0+D;
+ const el=$('scene'),W=el.clientWidth,G=W<600?92:120,X=t=>G+(t-d.t0)/D*(W-G),list=only?[only]:A.filter(a=>a!=='camp'),S0=10+list.length*26,Y=h=>S0+126-h/1.9*62,TB=S0+184,row=50,Ht=TB+2*row+26,end=d.t0+D;
  el.style.height=Ht+'px';el.setAttribute('viewBox',`0 0 ${W} ${Ht}`);
  const N=now(),today=N>=d.t0&&N<end,sr=X(d.sr),ss=X(d.ss),tx=(x,y,s,o='')=>`<text x="${x}" y="${y}" ${o}>${s}</text>`;
  let p='';const from=d.t0-G/(W-G)*D;for(let i=0;i<=120;i++){const t=from+(end-from)*i/120;p+=(i?'L':'M')+X(t).toFixed(1)+' '+Y(tideAt(t).h).toFixed(1)}
  let g=`<rect width="${W}" height="${Ht}" fill="var(--sky)"/><rect width="${sr}" height="${TB}" fill="var(--night)"/><rect x="${ss}" width="${W-ss}" height="${TB}" fill="var(--night)"/>`;
  let bars='',cols='';
- list.forEach((a,i)=>{const y=10+i*26,c=COL(a),x=d.a[a],camp=a==='camp',all=camp?[x]:d.all[a]||[x];
+ list.forEach((a,i)=>{const y=10+i*26,c=COL(a),x=d.a[a],all=d.all[a]||[x];
   bars+=tx(12,y+15,NAME[a]);
   if(x.none){bars+=tx(G,y+15,'No window today');return}
-  if(camp){bars+=`<rect x="${G}" y="${y}" width="${W-G}" height="20" fill="${c}"/>`+tx((G+W)/2,y+15,`${num(x)}, all day and night`,'class="v" text-anchor="middle"');return}
   all.forEach(q=>{const best=q.x===x.x,x1=Math.max(G,X(q.x)),x2=Math.min(W,X(q.y));if(x2<=G||x1>=W)return;const w=Math.max(18,x2-x1),l=Math.min(x1,W-w),op=x.over?.45:best?1:.6;
    if(['surf','fish','beach'].includes(a)&&best&&!x.over)cols+=`<path d="M${x1} ${y+20}H${x2}V${TB}H${x1}Z" fill="${c}" opacity="${only?.28:.16}"/>`;
    bars+=`<rect x="${l}" y="${y}" width="${w}" height="20" rx="4" fill="${c}" opacity="${op}"/>`+tx(l+w/2,y+15,num(q),'class="v" text-anchor="middle"');
@@ -283,7 +282,7 @@ function scene(d){
  if(today){const x=X(N),r=x>W-60;g+=`<path d="M${x} ${S0}V${Y(tideAt(N).h)}" stroke="var(--ink)" stroke-width="2" stroke-dasharray="3 4"/>`+tx(x+(r?-5:5),S0+10,'Now',r?'text-anchor="end"':'')}
  g+='<g id="cur"></g>';
  el.innerHTML=g;geo={d,W,G,S0,Ht};
- el.setAttribute('aria-label','Time of day. '+list.filter(a=>!d.a[a].none).map(a=>`${NAME[a]} ${num(d.a[a])} out of 10${a==='camp'?'':', '+span(d.a[a].x,d.a[a].y)}`).join('. '));
+ el.setAttribute('aria-label','Time of day. '+list.filter(a=>!d.a[a].none).map(a=>`${NAME[a]} ${num(d.a[a])} out of 10, ${span(d.a[a].x,d.a[a].y)}`).join('. '));
  if(cur!=null&&(cur<d.t0||cur>=end))cur=null;readout()}
 function readout(){
  const{d,W,G,Ht}=geo;if(cur==null){$('read').textContent='Slide along the chart to see any time.';$('cur').innerHTML='';$('scene').setAttribute('aria-valuetext','No time chosen');return}
