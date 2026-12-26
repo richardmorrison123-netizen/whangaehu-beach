@@ -57,6 +57,8 @@ function combine(wx,src,m,sst,when){
 
 // ---- Rules ----
 const shore=(k,d)=>{if(k<=LIMITS.surf.windOk)return'light';let x=Math.abs(d-285);x=Math.min(x,360-x);return x<=60?'offshore':x<=115?'cross-shore':'onshore'};
+// Points run 0 to 5 inside the rules. The app shows 1 to 10; a warning (thunder, big sea, strong gusts) rates 1.
+const rating=x=>x.s==null?null:x.stop?1:Math.max(1,Math.round(x.s*2));
 const steps=(v,l,o)=>v>l[1]?o[1]:v>l[0]?o[0]:0;
 const clamp=x=>Math.max(0,Math.min(5,x));
 function world(fc,EX){
@@ -73,7 +75,7 @@ function world(fc,EX){
    const k=shore(c.wind,c.wdir),base=c.swell<.4?0:L.size.find(x=>c.swell>=x[0])[1];let s=base;
    if(base){if(c.per>=L.longPeriod)s++;if(c.per<L.shortPeriod)s--;if(c.sdir<78.75||c.sdir>191.25)s-=2;
     s-=c.wind>L.windBad||(k==='onshore'&&c.wind>L.onshoreBad)?2:k==='cross-shore'||k==='onshore'?1:0}
-   return{s:clamp(s),stop,why:`${m1(c.swell)} swell from the ${dn(c.sdir)} at ${Math.round(c.per)} s, ${k==='light'?'light wind':kn(c.wind)+' '+k+' wind'}${c.sea>L.strong?'. Strong surfers only':''}`}},
+   return{s:clamp(s),stop,why:`${m1(c.swell)} swell from the ${dn(c.sdir)} at ${Math.round(c.per)} s, ${k==='light'?'light wind':kn(c.wind)+' '+k+' wind'}${c.sea>L.strong?`. ${m1(c.sea)} sea offshore`:''}`}},
   fish(c,hi,d){const L=LIMITS.fish;const stop=stopAll(c)||(c.sea>=LIMITS.stop.fishSea?`${m1(c.sea)} sea offshore`:null),dusk=Math.min(Math.abs(hi-d.sr),Math.abs(hi-d.ss))<=L.duskMinutes*6e4;
    return{s:clamp(L.start+(dusk?1:0)+d.moon.pts-steps(c.wind,L.wind,[1,2])-(c.sea>L.sea?1:0)),stop,why:`High tide at ${tm(hi)}${dusk?(Math.abs(hi-d.sr)<Math.abs(hi-d.ss)?', near dawn':', near dusk'):''}. ${m1(c.sea)} sea, ${kn(c.wind)} wind${d.moon.pts?', near new moon':''}`}},
   water(a,c,t,d){const L=LIMITS[a],r=wet(t),stop=stopAll(c)||(c.sea>LIMITS.stop.swimSea?`${m1(c.sea)} sea offshore`:r?'Heavy rain in the last 3 days':null);

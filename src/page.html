@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en-NZ"><head><meta charset="utf-8">
 <title>Whangaehu Beach today</title>
-<meta name="claude:search" content="A phone-sized beach conditions app for Whangaehu Beach. It leads with the best activity and time for the day, over a drawn tide and sun scene, then scores surfing, fishing, swimming, diving and camping and compares the days ahead. Bright yellow sky, teal sea. Also known as a surf report, fishing forecast, tide chart or beach dashboard.">
+<meta name="claude:search" content="A phone-sized beach conditions app for Whangaehu Beach. It rates surfing, fishing, swimming, diving and camping from 1 to 10 for each day, over a drawn tide and sun scene, with the wind, sea, tide and boat launch window behind each rating. Bright yellow sky, teal sea. Also known as a surf report, fishing forecast, tide chart or beach dashboard.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Whangaehu">
 <meta name="theme-color" content="#ffc93c">
@@ -19,8 +19,9 @@ h1,h2,h3,.n{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight
 .w{max-width:1000px;margin:auto;padding-inline:18px}
 header{background:var(--sky);padding-top:14px}
 .top{display:flex;justify-content:space-between;gap:6px 14px;align-items:baseline;flex-wrap:wrap;font-weight:600}
-#when{margin:20px 0 4px;font-weight:600}
-h1{font-size:clamp(40px,11vw,68px);text-wrap:balance}
+#when{margin:2px 0 0;font-weight:600}
+h1{font-size:clamp(38px,10vw,56px);margin-top:16px}
+#rates{grid-template-columns:repeat(5,1fr);gap:8px;margin:12px 0 0;max-width:620px}#rates dt{color:var(--ink);font-weight:600;font-size:16px}#rates dd{font:700 clamp(48px,15vw,76px)/.95 "Barlow Condensed","Arial Narrow",sans-serif}
 #why{margin:10px 0 0;max-width:38em;font-size:17px}
 #scene{display:block;width:100%;height:330px;margin-top:8px}
 #scene text{font:600 13px Barlow,system-ui,sans-serif;fill:var(--ink)}
@@ -35,9 +36,9 @@ section{padding-block:30px 4px}
 h2{font-size:32px;margin-bottom:6px}
 #boat{padding:18px 0 0}#boat h3{font-size:24px}#boat p{margin:4px 0 0}#boat dl{grid-template-columns:repeat(3,1fr);gap:10px;margin:8px 0}#boat .k{color:var(--soft);font-size:15px}
 .a{display:grid;grid-template-columns:64px 1fr auto;gap:2px 12px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
-.a h3{font-size:24px}.a .n{font-size:20px;text-align:right}
-.p{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}.p i{height:14px;border-radius:3px;background:var(--track)}i.s{background:var(--red)!important}i.f{background:var(--fish)!important}
-.a p{grid-column:2/-1;margin:2px 0 0;color:var(--soft);font-size:15px}.a p b{color:var(--ink);font-weight:600}
+.a h3{font-size:24px}.a .n{font-size:28px;min-width:28px;text-align:right}
+.p{display:grid;grid-template-columns:repeat(10,1fr);gap:3px}.p i{height:14px;border-radius:3px;background:var(--track)}i.s{background:var(--red)!important}i.f{background:var(--fish)!important}
+.a p{grid-column:2/-1;margin:2px 0 0;color:var(--soft);font-size:15px}.a p b{color:var(--ink);font-weight:600}.a p .r{color:var(--red)}
 .safe{margin:16px 0 0;font-weight:500}
 dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:18px 20px;margin:14px 0 0}
 dt{color:var(--soft);font-size:14px}dd{margin:0}dd .n{font-size:27px;display:block}dd small{font-size:14px;color:var(--soft)}
@@ -54,26 +55,26 @@ details li{margin-bottom:8px}ul{padding-left:20px;margin:6px 0}
 a{color:inherit}
 </style></head><body>
 <header><div class="w"><div class="top"><span>Whangaehu Beach</span><span id="src" role="status">Loading forecast</span></div>
-<p id="when"></p><h1 id="head">Checking the beach</h1><p id="why"></p></div>
+<h1 id="head">Today</h1><p id="when"></p><dl id="rates" aria-label="Ratings out of 10"></dl><p id="why"></p></div>
 <svg id="scene" role="img"></svg></header>
 <div class="sea"><div id="days" role="group" aria-label="Choose a day"></div></div>
 <main class="w" id="main">
-<section><h2 id="sh">Scores</h2><div id="acts"></div><div id="boat"></div>
+<section><h2 id="sh">Ratings</h2><div id="acts"></div><div id="boat"></div>
 <p class="safe">These are a guide, not a safety clearance. Check for MetService warnings, which this app cannot see, and look at the water before anyone goes in or launches. Dive with a buddy, one up and one down.</p></section>
 <section><h2 id="ch">Conditions</h2><dl id="cond"></dl></section>
-<section><h2>Fishing days and surf days</h2><div id="mirror" class="m"></div></section>
+<section><h2>Fishing and surf ahead</h2><div id="mirror" class="m"></div></section>
 <section><h2>Sea and wind ahead</h2><div class="two"><div><h3>Highest sea offshore, m</h3><svg class="c" id="cs" role="img" aria-label="Highest sea by day"></svg></div><div><h3>Highest wind, with gusts above, knots</h3><svg class="c" id="cw" role="img" aria-label="Wind and gusts by day"></svg></div></div></section>
-<details><summary>How the scores work</summary>
+<details><summary>How the ratings work</summary>
+<p>Each rating runs from 1 to 10 and covers the best window of the day for that activity. The app does not pick for you.</p>
 <p><b>From your charts</b></p><ul>
 <li>Surf is best around half tide on the incoming, with an east or south swell. The app uses 1 hour either side.</li>
 <li>Fishing is best from 2 hours before high tide to 1 hour after.</li>
 <li>Boat launch is 2 hours either side of low tide, between 8 am and 6 pm. The app shows the forecast in that window and leaves the decision to you.</li></ul>
 <p><b>Guesses waiting for the family to confirm</b></p><ul>
-<li>Surf: 1.2 to 1.8 m of swell scores highest. A period of 11 seconds or more adds a point. Under 7 seconds, wind that is not offshore, or swell from elsewhere takes points off.</li>
-<li>Fishing: starts at 2. High tide near dawn or dusk adds 1 and the days around new moon add 1 or 2. Wind above 15 knots or sea above 1.5 m takes points off.</li>
-<li>Swimming and diving start at 5 and lose points for sea, wind and long swell. Camping loses points for gusts, rain and cold nights.</li>
-<li>“Not today” appears for thunder, gusts of 34 knots, or sea of 3.0 m for surfing, 2.5 m for shore fishing and above 1.5 m for swimming and diving.</li>
-<li>Surfing or fishing leads the day whenever one scores at least Fair. Otherwise the best of swimming and diving does.</li>
+<li>Surf: 1.2 to 1.8 m of swell rates highest. A period of 11 seconds or more adds to it. Under 7 seconds, wind that is not offshore, or swell from elsewhere brings it down.</li>
+<li>Fishing: starts at 4. High tide near dawn or dusk adds 2 and the days around new moon add 2 or 4. Wind above 15 knots or sea above 1.5 m brings it down.</li>
+<li>Swimming and diving start at 10 and drop for sea, wind and long swell. Camping drops for gusts, rain and cold nights.</li>
+<li>Thunder, gusts of 34 knots, heavy rain in the last 3 days (swimming and diving), or sea of 3.0 m for surfing, 2.5 m for shore fishing and above 1.5 m for swimming and diving bring a rating down to 1, with the reason in red.</li>
 <li>Where forecasts disagree, the higher wind and sea are used.</li></ul>
 <p><b>Where the numbers come from</b></p>
 <p id="prov"></p><p>Wave figures are for open sea about 13 km out, not the height at the break. Tides are LINZ predictions for Napier adjusted to Cape Turnagain, good to about 15 minutes. Not for navigation.</p>
