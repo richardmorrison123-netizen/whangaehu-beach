@@ -89,7 +89,7 @@ const seekX=e=>{const r=$('scene').getBoundingClientRect();seek(geo.d.t0+(e.clie
 $('scene').onpointerdown=e=>{if(geo){try{$('scene').setPointerCapture(e.pointerId)}catch{}seekX(e)}};
 $('scene').onpointermove=e=>{if(geo&&(e.buttons||e.pointerType==='mouse'))seekX(e)};
 $('scene').onkeydown=e=>{const k={ArrowRight:1,ArrowUp:1,ArrowLeft:-1,ArrowDown:-1}[e.key];if(k){e.preventDefault();seek((cur??geo.d.t0+12*H)+k*H/2)}};
-$('pick').onclick=e=>{const b=e.target.closest('button');if(!b)return;only=only===b.dataset.a?null:b.dataset.a;$('pick').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.a===only));if(DAYS[sel])scene(DAYS[sel])};
+$('pick').onchange=e=>{only=e.target.value||null;if(DAYS[sel])scene(DAYS[sel])};
 function bars(id,F,f,g,top,step,lab){const el=$(id),W=el.clientWidth,H0=176,b=H0-24,n=F.length;if(!n||!W)return;top=Math.max(top,...F.map(x=>(g?g(x):f(x))?.[1]||0));const Y=v=>b-v/top*(b-18),cw=(W-22)/n,bw=Math.min(20,cw*.55);el.setAttribute('viewBox',`0 0 ${W} ${H0}`);let s='';
  for(let v=0;v<=top;v+=step)s+=`<line x1="22" x2="${W}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="0" y="${Y(v)+4}">${v}</text>`;
  F.forEach((x,i)=>{const r=f(x),q=g&&g(x),cx=22+cw*(i+.5);if(!r)return;if(q)s+=`<path d="M${cx} ${Y(q[1])}V${Y(r[1])}M${cx-5} ${Y(q[1])}h10" stroke="var(--soft)" stroke-width="2"/>`;

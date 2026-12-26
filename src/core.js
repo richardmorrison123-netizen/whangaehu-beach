@@ -1,4 +1,4 @@
-// ---- Scoring limits: change them here. Most are first guesses for the family to correct. ----
+// ---- Scoring limits: change them here. ----
 const LIMITS={
  stop:{gust:34,surfSea:3.0,beachSea:2.5,boatSea:2.5,swimSea:1.5,heavyRain:25},
  surf:{size:[[1.8001,3],[1.2,4],[.9,3],[.6,2],[.4,1]],longPeriod:11,shortPeriod:7,strong:2.0,windOk:5,onshoreBad:10,windBad:20},
