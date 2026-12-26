@@ -1,13 +1,13 @@
 // ---- Scoring limits: change them here. ----
 const LIMITS={
- stop:{gust:34,surfSea:3.0,beachSea:2.5,boatSea:2.5,swimSea:1.5,heavyRain:25},
+ stop:{gust:34,surfSea:3.0,beachSea:2.5,boatSea:2.5,diveSea:1.5,heavyRain:25},
  surf:{size:[[1.8001,3],[1.2,4],[.9,3],[.6,2],[.4,1]],longPeriod:11,shortPeriod:7,strong:2.0,windOk:5,onshoreBad:10,windBad:20},
  // Boat fishing: 5 points (rated 10), less the off points below. Each point is 2 on the 1 to 10 scale.
  fish:{wind:[10,15,20],gust:[15,20,25],sea:[1,1.5,2],off:[1,2,3],hours:[2,4],shortOff:[2,1]},
  beach:{start:2,duskMinutes:65,wind:[15,20],sea:1.5},
  // Swimming starts at 10. Points off are on the 1 to 10 scale. Air and water count when below the figure.
  // Hot air and light wind matter most; sea temperature is mainly information.
- swim:{waves:[1],wavesOff:[1],wind:[10,15,20],windOff:[2,4,6],airBelow:[24,21,18],airOff:[2,4,6],waterBelow:[17],waterOff:[1]},
+ swim:{waves:[1,1.5,2,2.5,3,3.5],wavesOff:[1,2,4,6,8,10],bigWaves:1.5,wind:[10,15,20],windOff:[2,4,6],airBelow:[24,21,18],airOff:[2,4,6],waterBelow:[17],waterOff:[1]},
  dive:{sea:[.5,1],seaOff:[1,3],wind:[10,15],windOff:[1,2],period:12},
  camp:{gust:[21,27],gustOff:[1,3],rain:[2,10],rainOff:[1,2],coldNight:10}};
 const H=36e5,D=864e5,LAT=-40.4,LON=176.64,KEYS=['temp','rain','code','wind','wdir','gust','uv','sea','seaLo','swell','per','sdir','sst','hum'];
@@ -89,10 +89,10 @@ function world(fc,EX){
    return{s:clamp(5-wind-steps(c.sea,L.sea,L.off)-short),stop:stopAll(c)||(c.sea>=LIMITS.stop.boatSea?`${m1(c.sea)} swell`:null),why:`${m1(c.sea)} swell, ${kn(c.wind)} wind from the ${dn(c.wdir)}, gusts to ${kn(c.gust)}${c.est?' (estimate)':''}`}},
   beach(c,hi,d){const L=LIMITS.beach;const stop=stopAll(c)||(c.sea>=LIMITS.stop.beachSea?`${m1(c.sea)} swell`:null),dusk=Math.min(Math.abs(hi-d.sr),Math.abs(hi-d.ss))<=L.duskMinutes*6e4;
    return{s:clamp(L.start+(dusk?1:0)+d.moon.pts-steps(c.wind,L.wind,[1,2])-(c.sea>L.sea?1:0)),stop,why:`High tide at ${tm(hi)}${dusk?(Math.abs(hi-d.sr)<Math.abs(hi-d.ss)?', near dawn':', near dusk'):''}. ${m1(c.sea)} swell, ${kn(c.wind)} wind${d.moon.pts?', near new moon':''}`}},
-  water(a,c,t,d){const L=LIMITS[a],r=wet(t),swim=a==='swim',stop=stopAll(c)||(c.sea>LIMITS.stop.swimSea?`${m1(c.sea)} swell`:r?'Heavy rain in the last 3 days':null);
+  water(a,c,t,d){const L=LIMITS[a],r=wet(t),swim=a==='swim',stop=stopAll(c)||(!swim&&c.sea>LIMITS.stop.diveSea?`${m1(c.sea)} swell`:r?'Heavy rain in the last 3 days':null);
    if(swim){if(c.temp==null||c.sst==null)return null;
     const off=steps(c.sea,L.waves,L.wavesOff)+steps(c.wind,L.wind,L.windOff)+below(c.temp,L.airBelow,L.airOff)+below(c.sst,L.waterBelow,L.waterOff);
-    return{s:clamp((10-off)/2),stop,stats:[['Air temp',Math.round(c.temp)+'°'],['Sea temp',Math.round(c.sst)+'°'],['Wind',kn(c.wind)],['Swell',m1(c.sea)]],why:r==null?'Recent rain not checked':''}}
+    return{s:clamp((10-off)/2),stop,note:c.sea>L.bigWaves?`${m1(c.sea)} swell`:null,stats:[['Air temp',Math.round(c.temp)+'°'],['Sea temp',Math.round(c.sst)+'°'],['Wind',kn(c.wind)],['Swell',m1(c.sea)]],why:r==null?'Recent rain not checked':''}}
    return{s:clamp(5-steps(c.sea,L.sea,L.seaOff)-steps(c.wind,L.wind,L.windOff)-(c.per>=L.period?1:0)),stop,why:`${m1(c.sea)} swell, ${kn(c.wind)} wind${c.sst!=null?', water '+Math.round(c.sst)+'°':''}${r==null?'. Recent rain not checked':''}`}},
   camp(a,b,d){const c=cond(a,b);if(!c)return null;const L=LIMITS.camp,rain=vals('rain',a,b).reduce((x,y)=>x+y,0),n=min(vals('temp',d.ss,d.sr+D));
    return{s:clamp(5-steps(c.gust,L.gust,L.gustOff)-steps(rain,L.rain,L.rainOff)-(n!=null&&n<L.coldNight?1:0)),stop:stopAll(c),why:`Gusts to ${kn(c.gust)}, ${rain<.2?'dry':Math.round(rain*10)/10+' mm rain'}${n!=null?', night low '+Math.round(n)+'°':''}`}}};

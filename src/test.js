@@ -9,4 +9,7 @@ d=mk('2026-12-27',{swell:1.2,per:9,sdir:180,wind:8,wdir:112,gust:18,sea:1.3});co
 d=mk('2027-01-04',{swell:1,per:14,sdir:180,wind:18,wdir:180,gust:31,sea:2.9});console.log('4 Jan boat (want 1)',c.rating(d.a.fish),d.a.fish.stop);
 d=mk('2026-12-31',{swell:1,per:9,sdir:180,wind:5,wdir:0,gust:8,sea:.8});console.log('31 Dec calm, 1.4 h window (want 6)',c.rating(d.a.fish),c.tm(d.a.fish.x));
 d=mk('2026-12-30',{swell:.5,per:9,sdir:180,wind:5,wdir:180,gust:9,sea:0.5,temp:25,sst:18});console.log('Swim 25 air, 18 sea, 5 kn, 0.5 m (want 10)',c.rating(d.a.swim));
+d=mk('2026-12-30',{swell:.5,per:9,sdir:180,wind:5,wdir:180,gust:9,sea:1.6,temp:25,sst:18});console.log('Swim 25 air, 18 sea, 5 kn, 1.6 m (want 8)',c.rating(d.a.swim));
+d=mk('2026-12-30',{swell:.5,per:9,sdir:180,wind:5,wdir:180,gust:9,sea:2.1,temp:25,sst:18});console.log('Swim 25 air, 18 sea, 5 kn, 2.1 m (want 6)',c.rating(d.a.swim));
+d=mk('2026-12-30',{swell:.5,per:9,sdir:180,wind:5,wdir:180,gust:9,sea:2.6,temp:25,sst:18});console.log('Swim 25 air, 18 sea, 5 kn, 2.6 m (want 4)',c.rating(d.a.swim));
 d=mk('2026-12-30',{swell:.5,per:9,sdir:180,wind:12,wdir:180,gust:16,sea:1.2,temp:22,sst:18});console.log('Swim 22 air, 18 sea, 12 kn, 1.2 m (want 5)',c.rating(d.a.swim));
