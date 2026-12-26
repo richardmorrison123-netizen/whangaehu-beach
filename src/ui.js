@@ -25,8 +25,8 @@ function draw(){
  const wx=x=>x==null?'':x>=95?'Thunderstorms':x>=80?'Showers':x>=61?'Rain':x>=51?'Drizzle or light rain':x>=45?'Fog':x>=3?'Cloudy':x>=1?'Part cloud':'Fine';
  const row=(t,n,s)=>`<div><dt>${t}</dt><dd><span class="n">${n}</span><small>${s}</small></dd></div>`,tide=k=>row(k?'High tide':'Low tide',ex.filter(e=>e.k===k).map(e=>tm(e.t)).join('<br>'),ex.filter(e=>e.k===k).map(e=>m1(e.h)).join(' and '));
  $('ch').textContent=near?nm+'’s conditions':nm+' conditions';
- $('why').textContent=v.sea?`Waves at sea ${R(v.sea,' m',x=>x.toFixed(1))}. Wind ${R(v.wind,' kn')}, gusts to ${kn(v.gust[1])}. ${wx(v.code)}, ${R(v.temp,'°')}.`:'Tides only. No wind and sea forecast for this day yet.';
- $('cond').innerHTML=row('Waves at sea, 13 km out',R(v.sea,' m',x=>x.toFixed(1)),v.sea?'swell '+(c.swell!=null?`${m1(c.swell)} at ${Math.round(c.per)} s from the ${dn(c.sdir)}`:'unknown'):'')
+ $('why').textContent=v.sea?`Swell ${R(v.sea,' m',x=>x.toFixed(1))}. Wind ${R(v.wind,' kn')}, gusts to ${kn(v.gust[1])}. ${wx(v.code)}, ${R(v.temp,'°')}.`:'Tides only. No wind and sea forecast for this day yet.';
+ $('cond').innerHTML=row('Swell',R(v.sea,' m',x=>x.toFixed(1)),v.sea&&c.sdir!=null?`from the ${dn(c.sdir)} at ${Math.round(c.per)} s`:'')
  +row('Wind',R(v.wind,' kn'),v.gust?`${dn(c.wdir)} at 1 pm, gusts to ${kn(v.gust[1])}${est}`:'')
  +tide(1)+tide(0)
  +row('Weather',v.temp?R(v.temp,'°'):'No forecast',v.temp?wx(v.code)+(v.rain!=null?', '+(v.rain<.2?'dry':v.rain.toFixed(1)+' mm'):''):'')
