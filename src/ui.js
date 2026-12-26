@@ -14,7 +14,7 @@ function draw(){
  const nm=nameOf(d),age=(now()-fc.at)/D,near=Math.round((d.t0-T0())/D)<2;
  $('src').textContent=isLive?'Live, updated '+tm(fc.at):'Not live: forecast from '+(age<1&&Math.floor(fc.at/D)*D===T0()?'':fmt(fc.at,{day:'numeric',month:'short'})+', ')+tm(fc.at);
  $('head').textContent=nm;$('when').textContent=fmt(d.t0,near?{weekday:'long',day:'numeric',month:'long'}:{day:'numeric',month:'long'})+'. Ratings out of 10.';
- $('rates').innerHTML=TOP.map(a=>`<div><dt>${NAME[a]}</dt><dd>${num(d.a[a])}</dd></div>`).join('');
+ $('rates').innerHTML=['surf','fish','beach','swim','dive','camp'].map(a=>`<div><dt>${NAME[a]}</dt><dd>${num(d.a[a])}</dd></div>`).join('');
  $('days').innerHTML=DAYS.map((x,i)=>{const q=!known(x)?'Tides only':`Surf ${num(x.a.surf)}<br>Boat ${num(x.a.fish)}`;return`<button id="d${i}" aria-pressed="${i===sel}">${i===0?'Today':fmt(x.t0,{weekday:'short'})}<b>${fmt(x.t0,{day:'numeric'})}</b>${q}</button>`}).join('');
  $('sh').textContent=near?nm+'’s ratings':nm+' ratings';
  $('acts').innerHTML=A.map(a=>{const x=d.a[a],n=rating(x),why=x.none?a==='fish'?'No low tide window between 8 am and 6 pm':'No daylight window at the right tide':x.s==null?'No rating: a needed forecast is missing':x.why,st=x.stats?`<dl class="st">${x.stats.map(q=>`<div><dt>${q[0]}</dt><dd class="n">${q[1]}</dd></div>`).join('')}</dl>`:'',
@@ -86,8 +86,10 @@ function readout(){
  $('scene').setAttribute('aria-valuetext',tm(cur)+'. '+s);$('scene').setAttribute('aria-valuenow',Math.round((cur-d.t0)/6e4))}
 const seek=t=>{cur=Math.max(geo.d.t0,Math.min(geo.d.t0+D-6e4,Math.round(t/3e5)*3e5));readout()};
 const seekX=e=>{const r=$('scene').getBoundingClientRect();seek(geo.d.t0+(e.clientX-r.left-geo.G)/(geo.W-geo.G)*D)};
-$('scene').onpointerdown=e=>{if(geo){try{$('scene').setPointerCapture(e.pointerId)}catch{}seekX(e)}};
-$('scene').onpointermove=e=>{if(geo&&(e.buttons||e.pointerType==='mouse'))seekX(e)};
+// A swipe that turns into a page scroll must not leave the line behind, so put back what was there.
+let was=null;$('scene').onpointercancel=()=>{cur=was;if(geo)readout()};
+$('scene').onpointerdown=e=>{was=cur;if(geo&&e.clientX-$('scene').getBoundingClientRect().left>=geo.G){try{$('scene').setPointerCapture(e.pointerId)}catch{}seekX(e)}};
+$('scene').onpointermove=e=>{if(geo&&(e.buttons||e.pointerType==='mouse')&&e.clientX-$('scene').getBoundingClientRect().left>=geo.G)seekX(e)};
 $('scene').onkeydown=e=>{const k={ArrowRight:1,ArrowUp:1,ArrowLeft:-1,ArrowDown:-1}[e.key];if(k){e.preventDefault();seek((cur??geo.d.t0+12*H)+k*H/2)}};
 $('pick').onchange=e=>{only=e.target.value||null;if(DAYS[sel])scene(DAYS[sel])};
 function bars(id,F,f,g,top,step,lab){const el=$(id),W=el.clientWidth,H0=176,b=H0-24,n=F.length;if(!n||!W)return;top=Math.max(top,...F.map(x=>(g?g(x):f(x))?.[1]||0));const Y=v=>b-v/top*(b-18),cw=(W-22)/n,bw=Math.min(20,cw*.55);el.setAttribute('viewBox',`0 0 ${W} ${H0}`);let s='';
