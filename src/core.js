@@ -19,7 +19,10 @@ const dn=d=>d==null?'':DIRS[Math.round(d/22.5)%16];
 const fmt=(t,o)=>new Intl.DateTimeFormat('en-NZ',{timeZone:'UTC',...o}).format(t);
 const tm=t=>{const d=new Date(Math.round(t/6e4)*6e4),h=d.getUTCHours();return (h%12||12)+':'+String(d.getUTCMinutes()).padStart(2,'0')+(h<12?' am':' pm')};
 const span=(a,b)=>{const x=tm(a),y=tm(b);return (x.slice(-2)===y.slice(-2)&&b-a<12*H?x.slice(0,-3):x)+' to '+y};
-const m1=x=>x.toFixed(1)+' m',kn=x=>Math.round(x)+' kn';
+// Display units. Rules always work in metres and knots; only the text converts.
+const UNIT={ft:false,kph:false};
+const len=x=>UNIT.ft?x*3.28084:x,spd=x=>UNIT.kph?x*1.852:x,lenU=()=>UNIT.ft?' ft':' m',spdU=()=>UNIT.kph?' kph':' kn';
+const m1=x=>len(x).toFixed(1)+lenU(),kn=x=>Math.round(spd(x))+spdU();
 const max=a=>a.length?Math.max(...a):null,min=a=>a.length?Math.min(...a):null;
 
 // Tides: LINZ Napier, moved to Cape Turnagain (high 10 min earlier, low 12), heights scaled as LINZ lists.
@@ -79,7 +82,7 @@ function world(fc,EX){
    const k=shore(c.wind,c.wdir),base=c.swell<.4?0:L.size.find(x=>c.swell>=x[0])[1];let s=base;
    if(base){if(c.per>=L.longPeriod)s++;if(c.per<L.shortPeriod)s--;if(c.sdir<78.75||c.sdir>191.25)s-=2;
     s-=c.wind>L.windBad||(k==='onshore'&&c.wind>L.onshoreBad)?2:k==='cross-shore'||k==='onshore'?1:0}
-   return{s:clamp(s),stop,why:`${c.sea-c.swell>=.1?c.swell.toFixed(1)+' to '+m1(c.sea):m1(c.swell)} swell from the ${dn(c.sdir)} at ${Math.round(c.per)} s, ${k==='light'?'light wind':kn(c.wind)+' '+k+' wind'}`}},
+   return{s:clamp(s),stop,why:`${c.sea-c.swell>=.1?len(c.swell).toFixed(1)+' to '+m1(c.sea):m1(c.swell)} swell from the ${dn(c.sdir)} at ${Math.round(c.per)} s, ${k==='light'?'light wind':kn(c.wind)+' '+k+' wind'}`}},
   fish(c,hrs){const L=LIMITS.fish;
    const wind=Math.max(steps(c.wind,L.wind,L.off),steps(c.gust,L.gust,L.off)),short=hrs<L.hours[0]-.01?L.shortOff[0]:hrs<L.hours[1]-.01?L.shortOff[1]:0;
    return{s:clamp(5-wind-steps(c.sea,L.sea,L.off)-short),stop:stopAll(c)||(c.sea>=LIMITS.stop.boatSea?`${m1(c.sea)} swell`:null),why:`${m1(c.sea)} swell, ${kn(c.wind)} wind from the ${dn(c.wdir)}, gusts to ${kn(c.gust)}${c.est?' (estimate)':''}`}},

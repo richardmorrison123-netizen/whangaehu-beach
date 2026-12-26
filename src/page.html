@@ -18,7 +18,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-
 h1,h2,h3,.n{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:700;line-height:1.05;margin:0}
 .w{max-width:1000px;margin:auto;padding-inline:18px}
 header{background:var(--sky);padding-top:14px}
-.top{display:flex;justify-content:space-between;gap:6px 14px;align-items:baseline;flex-wrap:wrap;font-weight:600}
+.top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;font-weight:600;line-height:1.25}.top small{display:block;font-size:14px;margin-top:3px}
 #when{margin:2px 0 0;font-weight:600}
 h1{font-size:clamp(38px,10vw,56px);margin-top:16px}
 #rates{grid-template-columns:repeat(5,1fr);gap:8px;margin:12px 0 0;max-width:620px}#rates dt{color:var(--ink);font-weight:600;font-size:16px}#rates dd{font:700 clamp(48px,15vw,76px)/.95 "Barlow Condensed","Arial Narrow",sans-serif}
@@ -53,8 +53,8 @@ dt{color:var(--soft);font-size:14px}dd{margin:0}dd .n{font-size:27px;display:blo
 details{margin:32px 0 48px;border-top:2px solid var(--ink)}summary{cursor:pointer;padding:14px 0;font:700 23px "Barlow Condensed",sans-serif}
 details li{margin-bottom:8px}ul{padding-left:20px;margin:6px 0}
 a{color:inherit}
-.beach{border:0}.k{color:var(--soft);font-size:15px;margin:14px 0 0}.st{grid-column:2/-1;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:8px;margin:6px 0 0}.st .n{font-size:22px;text-align:left}</style></head><body>
-<header><div class="w"><div class="top"><span>Whangaehu Beach</span><span id="src" role="status">Loading forecast</span></div>
+.beach{border:0}.k{color:var(--soft);font-size:15px;margin:14px 0 0}.st{grid-column:2/-1;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:8px;margin:6px 0 0}.st .n{font-size:22px;text-align:left}#units{display:flex;flex:none;gap:6px}#units div{display:flex;border:2px solid var(--ink);border-radius:10px;overflow:hidden}#units button{border:0;background:none;color:var(--ink);font:600 15px Barlow,system-ui,sans-serif;min-width:40px;height:42px;padding:0 8px;cursor:pointer}#units button[aria-pressed=true]{background:var(--ink);color:var(--sky)}#units button:focus-visible{outline-offset:-5px}</style></head><body>
+<header><div class="w"><div class="top"><div>Whangaehu Beach<small id="src" role="status">Loading forecast</small></div><div id="units"><div role="group" aria-label="Height units"><button id="um" data-k="ft" data-v="0">m</button><button id="uf" data-k="ft" data-v="1">ft</button></div><div role="group" aria-label="Wind units"><button id="uk" data-k="kph" data-v="0">knots</button><button id="uh" data-k="kph" data-v="1">kph</button></div></div></div>
 <h1 id="head">Today</h1><p id="when"></p><dl id="rates" aria-label="Ratings out of 10"></dl><p id="why"></p></div>
 <svg id="scene" role="img"></svg></header>
 <div class="sea"><div id="days" role="group" aria-label="Choose a day"></div></div>
@@ -63,9 +63,9 @@ a{color:inherit}
 <p class="safe">These are a guide, not a safety clearance. Check for MetService warnings, which this app cannot see, and look at the water before anyone goes in or launches. Dive with a buddy, one up and one down.</p></section>
 <section><h2 id="ch">Conditions</h2><dl id="cond"></dl></section>
 <section><h2>Boat fishing and surf ahead</h2><div id="mirror" class="m"></div></section>
-<section><h2>Swell and wind ahead</h2><div class="two"><div><h3>Highest swell, m</h3><svg class="c" id="cs" role="img" aria-label="Highest swell by day"></svg></div><div><h3>Highest wind, with gusts above, knots</h3><svg class="c" id="cw" role="img" aria-label="Wind and gusts by day"></svg></div></div></section>
+<section><h2>Swell and wind ahead</h2><div class="two"><div><h3 id="hs">Highest swell</h3><svg class="c" id="cs" role="img" aria-label="Highest swell by day"></svg></div><div><h3 id="hw">Highest wind</h3><svg class="c" id="cw" role="img" aria-label="Wind and gusts by day"></svg></div></div></section>
 <details><summary>How the ratings work</summary>
-<p>Each rating runs from 1 to 10 and covers the best window of the day for that activity. The app does not pick for you.</p>
+<p>Each rating runs from 1 to 10 and covers the best window of the day for that activity. The app does not pick for you. The limits below are in metres and knots.</p>
 <p><b>From your charts</b></p><ul>
 <li>Surf is best around half tide on the incoming, with an east or south swell. The app uses 1 hour either side.</li>
 <li>Beach fishing is best from 2 hours before high tide to 1 hour after.</li>

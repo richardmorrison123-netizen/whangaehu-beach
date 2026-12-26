@@ -25,9 +25,9 @@ function draw(){
  const wx=x=>x==null?'':x>=95?'Thunderstorms':x>=80?'Showers':x>=61?'Rain':x>=51?'Drizzle or light rain':x>=45?'Fog':x>=3?'Cloudy':x>=1?'Part cloud':'Fine';
  const row=(t,n,s)=>`<div><dt>${t}</dt><dd><span class="n">${n}</span><small>${s}</small></dd></div>`,tide=k=>row(k?'High tide':'Low tide',ex.filter(e=>e.k===k).map(e=>tm(e.t)).join('<br>'),ex.filter(e=>e.k===k).map(e=>m1(e.h)).join(' and '));
  $('ch').textContent=near?nm+'’s conditions':nm+' conditions';
- $('why').textContent=v.sea?`Swell ${R(v.sea,' m',x=>x.toFixed(1))}. Wind ${R(v.wind,' kn')}, gusts to ${kn(v.gust[1])}. ${wx(v.code)}, ${R(v.temp,'°')}.`:'Tides only. No wind and sea forecast for this day yet.';
- $('cond').innerHTML=row('Swell',R(v.sea,' m',x=>x.toFixed(1)),v.sea&&c.sdir!=null?`from the ${dn(c.sdir)} at ${Math.round(c.per)} s`:'')
- +row('Wind',R(v.wind,' kn'),v.gust?`${dn(c.wdir)} at 1 pm, gusts to ${kn(v.gust[1])}${est}`:'')
+ $('why').textContent=v.sea?`Swell ${R(v.sea,lenU(),x=>len(x).toFixed(1))}. Wind ${R(v.wind,spdU(),x=>Math.round(spd(x)))}, gusts to ${kn(v.gust[1])}. ${wx(v.code)}, ${R(v.temp,'°')}.`:'Tides only. No wind and sea forecast for this day yet.';
+ $('cond').innerHTML=row('Swell',R(v.sea,lenU(),x=>len(x).toFixed(1)),v.sea&&c.sdir!=null?`from the ${dn(c.sdir)} at ${Math.round(c.per)} s`:'')
+ +row('Wind',R(v.wind,spdU(),x=>Math.round(spd(x))),v.gust?`${dn(c.wdir)} at 1 pm, gusts to ${kn(v.gust[1])}${est}`:'')
  +tide(1)+tide(0)
  +row('Weather',v.temp?R(v.temp,'°'):'No forecast',v.temp?wx(v.code)+(v.rain!=null?', '+(v.rain<.2?'dry':v.rain.toFixed(1)+' mm'):''):'')
  +row('UV index',v.uv==null?'No forecast':Math.round(v.uv),v.uv==null?'':v.uv>=3?'cover up, sunscreen on':'low')
@@ -36,7 +36,8 @@ function draw(){
  const F=DAYS.filter(known),bar=(x,a)=>{const q=rating(x.a[a]);return q==null?'<span>No rating</span>':a==='surf'?`<i class="s" style="width:${q*8.5}%"></i><span>${q}</span>`:`<span>${q}</span><i class="f" style="width:${q*8.5}%"></i>`};
  $('mirror').innerHTML='<strong>Boat fishing</strong><span></span><strong>Surf</strong>'+F.map(x=>`<div class="l">${bar(x,'fish')}</div><button data-i="${DAYS.indexOf(x)}">${fmt(x.t0,{weekday:'short'})} ${fmt(x.t0,{day:'numeric'})}</button><div>${bar(x,'surf')}</div>`).join('')+'<em>Out of 10. Tap a day to see the conditions.</em>';
  $('prov').textContent=(isLive?'Live now. ':'This copy could not reach live data, so it is showing a saved forecast. ')+'Waves are the GFS and ECMWF models from Open-Meteo. '+(fc.src==='met'?'Weather is from MET Norway, which gives no gusts here, so gusts are the average wind plus 50%. It also gives no past rain, so the heavy rain warning is only partly checked.':'Weather is from Open-Meteo.');
- scene(d);bars('cs',F,x=>x.v.sea,null,3.2,1,x=>x.toFixed(1));bars('cw',F,x=>x.v.wind,x=>x.v.gust,30,10,Math.round)}
+ scene(d);$('hs').textContent='Highest swell, '+(UNIT.ft?'feet':'metres');$('hw').textContent='Highest wind, with gusts above, '+(UNIT.kph?'kph':'knots');
+ const cv=(k,u)=>x=>x.v[k]&&x.v[k].map(u);bars('cs',F,cv('sea',len),null,UNIT.ft?10:3.2,UNIT.ft?3:1,x=>x.toFixed(1));bars('cw',F,cv('wind',spd),cv('gust',spd),UNIT.kph?60:30,UNIT.kph?20:10,Math.round)}
 function scene(d){
  const el=$('scene'),W=el.clientWidth,Ht=330,X=t=>(t-d.t0)/D*W,Y=h=>300-(h/1.9)*78;el.setAttribute('viewBox',`0 0 ${W} ${Ht}`);
  const near=EX.filter(e=>e.t>d.t0-D&&e.t<d.t0+2*D),h=t=>{for(let i=1;i<near.length;i++)if(near[i].t>=t&&near[i-1].t<=t){const a=near[i-1],b=near[i];return a.h+(b.h-a.h)*(1-Math.cos(Math.PI*(t-a.t)/(b.t-a.t)))/2}return .9};
@@ -68,7 +69,10 @@ async function load(){if(busy)return;busy=true;
   fc=combine(w[0],w[1],m,s,now());isLive=true;try{localStorage.setItem('whangaehu-2',JSON.stringify(fc))}catch{}
  }catch{isLive=false}
  busy=false;build();draw()}
-build();draw();load();
+const showUnits=()=>document.querySelectorAll('#units button').forEach(b=>b.setAttribute('aria-pressed',UNIT[b.dataset.k]===(b.dataset.v==='1')));
+try{const u=JSON.parse(localStorage.getItem('whangaehu-units'));if(u){UNIT.ft=!!u.ft;UNIT.kph=!!u.kph}}catch{}
+$('units').onclick=e=>{const b=e.target.closest('button');if(!b)return;UNIT[b.dataset.k]=b.dataset.v==='1';try{localStorage.setItem('whangaehu-units',JSON.stringify(UNIT))}catch{}showUnits();build();draw()};
+showUnits();build();draw();load();
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){build();draw();if(!isLive||now()-fc.at>H)load()}});
 setInterval(()=>{if(isLive&&now()-fc.at>2*H)load();else{build();draw()}},6e5);
 let rw=0;const ro=new ResizeObserver(()=>{const w=$('scene').clientWidth;if(w!==rw){rw=w;draw()}});ro.observe(document.body);
