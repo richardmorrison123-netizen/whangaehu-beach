@@ -20,7 +20,7 @@ function draw(){
  $('acts').innerHTML=A.map(a=>{const x=d.a[a],n=rating(x),why=x.none?a==='fish'?'No low tide window between 8 am and 6 pm':'No daylight window at the right tide':x.s==null?'No rating: a needed forecast is missing':x.why,st=x.stats?`<dl class="st">${x.stats.map(q=>`<div><dt>${q[0]}</dt><dd class="n">${q[1]}</dd></div>`).join('')}</dl>`:'',
   // A warning that repeats the start of the reason is shown once
   dup=x.stop&&why.startsWith(x.stop),rest=dup?why.slice(x.stop.length):why;
-  return`<div class="a ${a}"><h3>${NAME[a]}</h3><div class="p" role="img" aria-label="${n==null?'No rating':n+' out of 10'}">${[...Array(10).keys()].map(i=>`<i class="${n!=null&&i<n?a==='surf'?'s':'f':''}"></i>`).join('')}</div><span class="n">${n??'–'}</span><p>${x.none?'':`<b>${a==='camp'?'Through the night':span(x.x,x.y)}</b>${x.over?' (passed)':''}${a==='fish'?`, ${+x.hrs.toFixed(1)} h around low tide`:''}. `}${x.stop?`<b class="r">${esc(x.stop)}</b>${dup?'':'. '}`:''}${rest?esc(rest)+'.':''}${a==='dive'?' Visibility not known: check at the beach.':a==='fish'?` Launch call is yours.${d.w.fish.length>1?' Also a low tide window '+d.w.fish.filter(w=>w[0]!==x.x).map(w=>span(...w)).join(', ')+'.':''}`:''}</p>${st}</div>`}).join('');
+  return`<div class="a ${a}" style="--c:${COL(a)}"><h3>${NAME[a]}</h3><div class="p" role="img" aria-label="${n==null?'No rating':n+' out of 10'}">${[...Array(10).keys()].map(i=>`<i class="${n!=null&&i<n?'on':''}"></i>`).join('')}</div><span class="n">${n??'–'}</span><p>${x.none?'':`<b>${a==='camp'?'Through the night':span(x.x,x.y)}</b>${x.over?' (passed)':''}${a==='fish'?`, ${+x.hrs.toFixed(1)} h around low tide`:''}. `}${x.stop?`<b class="r">${esc(x.stop)}</b>${dup?'':'. '}`:''}${rest?esc(rest)+'.':''}${a==='dive'?' Visibility not known: check at the beach.':a==='fish'?` Launch call is yours.${d.w.fish.length>1?' Also a low tide window '+d.w.fish.filter(w=>w[0]!==x.x).map(w=>span(...w)).join(', ')+'.':''}`:''}</p>${st}</div>`}).join('');
  const v=d.v,R=(p,u,f=Math.round)=>p?(f(p[0])===f(p[1])?f(p[0]):f(p[0])+' to '+f(p[1]))+u:'No forecast',ex=EX.filter(e=>e.t>=d.t0&&e.t<d.t0+D),c=v.noon||{},est=fc.gustEst?' (estimate)':'';
  const wx=x=>x==null?'':x>=95?'Thunderstorms':x>=80?'Showers':x>=61?'Rain':x>=51?'Drizzle or light rain':x>=45?'Fog':x>=3?'Cloudy':x>=1?'Part cloud':'Fine';
  const row=(t,n,s)=>`<div><dt>${t}</dt><dd><span class="n">${n}</span><small>${s}</small></dd></div>`,tide=k=>row(k?'High tide':'Low tide',ex.filter(e=>e.k===k).map(e=>tm(e.t)).join('<br>'),ex.filter(e=>e.k===k).map(e=>m1(e.h)).join(' and '));
@@ -38,22 +38,59 @@ function draw(){
  $('prov').textContent=(isLive?'Live now. ':'This copy could not reach live data, so it is showing a saved forecast. ')+'Waves are the GFS and ECMWF models from Open-Meteo. '+(fc.src==='met'?'Weather is from MET Norway, which gives no gusts here, so gusts are the average wind plus 50%. It also gives no past rain, so the heavy rain warning is only partly checked.':'Weather is from Open-Meteo.');
  scene(d);$('hs').textContent='Highest swell, '+(UNIT.ft?'feet':'metres');$('hw').textContent='Highest wind, with gusts above, '+(UNIT.kph?'kph':'knots');
  const cv=(k,u)=>x=>x.v[k]&&x.v[k].map(u);bars('cs',F,cv('sea',len),null,UNIT.ft?10:3.2,UNIT.ft?3:1,x=>x.toFixed(1));bars('cw',F,cv('wind',spd),cv('gust',spd),UNIT.kph?60:30,UNIT.kph?20:10,Math.round)}
+// The day chart. All rows share one time axis, with names in the space left of midnight.
+let only=null,geo=null,cur=null;
+const COL=a=>`var(--${a})`;
+const tideAt=t=>{for(let i=1;i<EX.length;i++)if(EX[i].t>=t&&EX[i-1].t<=t){const a=EX[i-1],b=EX[i];return{h:a.h+(b.h-a.h)*(1-Math.cos(Math.PI*(t-a.t)/(b.t-a.t)))/2,up:b.k}}return{h:.9,up:1}};
+const barTime=(a,b)=>span(a,b).replace(/:00/g,'');
 function scene(d){
- const el=$('scene'),W=el.clientWidth,Ht=330,X=t=>(t-d.t0)/D*W,Y=h=>300-(h/1.9)*78;el.setAttribute('viewBox',`0 0 ${W} ${Ht}`);
- const near=EX.filter(e=>e.t>d.t0-D&&e.t<d.t0+2*D),h=t=>{for(let i=1;i<near.length;i++)if(near[i].t>=t&&near[i-1].t<=t){const a=near[i-1],b=near[i];return a.h+(b.h-a.h)*(1-Math.cos(Math.PI*(t-a.t)/(b.t-a.t)))/2}return .9};
- let p='';for(let i=0;i<=96;i++)p+=(i?'L':'M')+X(d.t0+i*D/96).toFixed(1)+' '+Y(h(d.t0+i*D/96)).toFixed(1);
- const N=now(),today=N>=d.t0&&N<d.t0+D,st=today?Math.max(d.sr,Math.min(d.ss,N)):(d.sr+d.ss)/2,f=(st-d.sr)/(d.ss-d.sr),sx=X(st),sy=205-Math.sin(f*Math.PI)*62;
- let g=`<rect width="${W}" height="${Ht}" fill="var(--sky)"/><rect width="${X(d.sr)}" height="${Ht}" fill="var(--night)"/><rect x="${X(d.ss)}" width="${W-X(d.ss)}" height="${Ht}" fill="var(--night)"/>
- <circle cx="${sx}" cy="${sy}" r="24" fill="var(--sun)"/>
- <path d="M0 176C${W*.08} 160 ${W*.13} 166 ${W*.2} 184S${W*.4} 230 ${W*.5} 330H0ZM${W} 192C${W*.94} 184 ${W*.88} 198 ${W*.8} 212S${W*.62} 240 ${W*.52} 330H${W}Z" fill="var(--hill)"/>`;
- if(today)g+=`<line x1="${X(N)}" x2="${X(N)}" y1="102" y2="${Ht}" stroke="var(--ink)" stroke-width="2" stroke-dasharray="3 4"/>`;
- [['Surf',d.w.surf,d.a.surf,'var(--red)'],['Boat fishing',d.w.fish,d.a.fish,'var(--fish)'],['Beach',d.w.beach,d.a.beach,'var(--soft)']].forEach(([n,w,b,c],i)=>{const y=8+i*31;
-  g+=w.map(([a,z])=>{const x=Math.max(0,X(a)),x2=Math.min(W,X(z));return x2>x?`<rect x="${x}" y="${y}" width="${x2-x}" height="22" rx="4" fill="${c}" opacity="${(!b||(b.x===a&&!b.over))?1:.35}"/>`:''}).join('');
-  const m=b&&b.x?[b.x,b.y]:w[0];if(m){const x=X(m[0]),x2=X(m[1]),r=x>W-x2,full=`${n} ${span(...m)}`,txt=full.length*7+8>(r?x:W-x2)?full.replace(/ [ap]m/g,''):full;g+=`<text x="${r?x-6:x2+6}" y="${y+16}" text-anchor="${r?'end':'start'}" style="paint-order:stroke;stroke:var(--sky);stroke-width:4px">${txt}</text>`}});
- g+=`<path d="${p}L${W} ${Ht}L0 ${Ht}Z" fill="var(--sea)"/><path d="${p}" fill="none" stroke="#fff" stroke-width="3"/>`;
- EX.filter(e=>e.t>=d.t0&&e.t<d.t0+D).forEach(e=>{const x=Math.max(34,Math.min(W-34,X(e.t))),y=Math.min(Y(e.h),292);g+=`<text class="t" text-anchor="middle" x="${x}" y="${y+20}">${e.k?'High':'Low'}</text><text class="t" text-anchor="middle" x="${x}" y="${y+35}">${tm(e.t)}</text>`});
- if(today)g+=`<text x="${X(N)+(X(N)>W-50?-6:6)}" y="118" text-anchor="${X(N)>W-50?'end':'start'}">Now</text>`;
- el.innerHTML=g;el.setAttribute('aria-label',`Tide through the day, with surf, boat fishing and beach fishing windows. ${EX.filter(e=>e.t>=d.t0&&e.t<d.t0+D).map(e=>(e.k?'High ':'Low ')+tm(e.t)).join(', ')}`)}
+ const el=$('scene'),W=el.clientWidth,G=W<600?92:120,X=t=>G+(t-d.t0)/D*(W-G),list=only?[only]:A,S0=10+list.length*26,Y=h=>S0+126-h/1.9*62,TB=S0+184,row=50,Ht=TB+2*row+26,end=d.t0+D;
+ el.style.height=Ht+'px';el.setAttribute('viewBox',`0 0 ${W} ${Ht}`);
+ const N=now(),today=N>=d.t0&&N<end,sr=X(d.sr),ss=X(d.ss),tx=(x,y,s,o='')=>`<text x="${x}" y="${y}" ${o}>${s}</text>`;
+ let p='';const from=d.t0-G/(W-G)*D;for(let i=0;i<=120;i++){const t=from+(end-from)*i/120;p+=(i?'L':'M')+X(t).toFixed(1)+' '+Y(tideAt(t).h).toFixed(1)}
+ let g=`<rect width="${W}" height="${Ht}" fill="var(--sky)"/><rect width="${sr}" height="${TB}" fill="var(--night)"/><rect x="${ss}" width="${W-ss}" height="${TB}" fill="var(--night)"/>`;
+ let bars='',cols='';
+ list.forEach((a,i)=>{const y=10+i*26,c=COL(a),x=d.a[a],camp=a==='camp',all=camp?[x]:d.all[a]||[x];
+  bars+=tx(12,y+15,NAME[a]);
+  if(x.none){bars+=tx(G,y+15,'No window today');return}
+  if(camp){bars+=`<rect x="${G}" y="${y}" width="${W-G}" height="20" fill="${c}"/>`+tx((G+W)/2,y+15,`${num(x)}, all day and night`,'class="v" text-anchor="middle"');return}
+  all.forEach(q=>{const best=q.x===x.x,x1=Math.max(G,X(q.x)),x2=Math.min(W,X(q.y));if(x2<=G||x1>=W)return;const w=Math.max(18,x2-x1),l=Math.min(x1,W-w),op=x.over?.45:best?1:.6;
+   if(['surf','fish','beach'].includes(a)&&best&&!x.over)cols+=`<path d="M${x1} ${y+20}H${x2}V${TB}H${x1}Z" fill="${c}" opacity="${only?.28:.16}"/>`;
+   bars+=`<rect x="${l}" y="${y}" width="${w}" height="20" rx="4" fill="${c}" opacity="${op}"/>`+tx(l+w/2,y+15,num(q),'class="v" text-anchor="middle"');
+   if(!best)return;
+   const others=all.filter(o=>o!==q).map(o=>[X(o.x),X(o.y)]),R0=Math.min(W,...others.filter(o=>o[0]>=l).map(o=>o[0])),L0=Math.max(G,...others.filter(o=>o[1]<=l+w).map(o=>o[1])),rr=R0-l-w-10,lr=l-L0-10;
+   let s=barTime(q.x,q.y)+(x.over?', passed':'');const need=()=>s.length*6.5;if(need()>Math.max(rr,lr))s=s.replace(/ [ap]m (?=to)/,' ');if(need()>Math.max(rr,lr))s='';
+   if(s)bars+=rr>=lr?tx(l+w+5,y+15,s):tx(l-5,y+15,s,'text-anchor="end"')})});
+ g+=cols+bars;
+ // Sunrise and sunset where the background changes
+ g+=tx(sr-5,S0+20,'Sunrise','text-anchor="end"')+tx(sr-5,S0+35,tm(d.sr),'text-anchor="end"')+tx(ss-5,S0+20,'Sunset','text-anchor="end"')+tx(ss-5,S0+35,tm(d.ss),'text-anchor="end"');
+ g+=`<path d="${p}V${TB}H0Z" fill="var(--sea)"/><path d="${p}" fill="none" stroke="#fff" stroke-width="3"/>`;
+ g+=tx(12,TB-12,'Tide','class="t"');
+ EX.filter(e=>e.t>=d.t0&&e.t<end).forEach(e=>{const x=Math.max(G-14,Math.min(W-30,X(e.t))),y=Y(e.h);[e.k?'High':'Low',tm(e.t),m1(e.h)].forEach((s,i)=>g+=tx(x,y+19+i*15,s,'class="t" text-anchor="middle"'))});
+ // Wind and swell, hour by hour
+ g+=`<rect y="${TB}" width="${W}" height="${Ht-TB}" fill="var(--deep)"/>`;
+ [[6,'6 am'],[12,'Noon'],[18,'6 pm']].forEach(([h,s])=>{const x=X(d.t0+h*H);g+=`<line x1="${x}" x2="${x}" y1="${TB}" y2="${Ht-20}" stroke="#fff" opacity=".5"/>`+tx(x,Ht-6,s,'class="t" text-anchor="middle"')});
+ [['Wind','wind',spd,20,Math.round],['Swell','sea',len,2.5,v=>v.toFixed(1)]].forEach(([n,k,u,top,lab],i)=>{const b=TB+(i+1)*row,mx=Math.max(top,...d.hr.map(h=>h[k]||0)),cw=(W-G)/24;
+  g+=tx(12,b-18,n,'class="t"')+tx(12,b-3,k==='wind'?(UNIT.kph?'kph':'knots'):(UNIT.ft?'feet':'metres'),'class="t"');
+  if(!d.hr.some(h=>h[k]!=null))g+=tx(G,b-6,'No forecast yet','class="t"');
+  d.hr.forEach((h,j)=>{if(h[k]==null)return;const z=h[k]/mx*(row-22);g+=`<rect x="${X(h.t)+.5}" y="${b-z}" width="${cw-1}" height="${z}" fill="#fff" opacity=".45"/>`;if(j%6===3)g+=tx(X(h.t)+cw/2,b-z-4,lab(u(h[k])),'class="t" text-anchor="middle"')})});
+ if(today){const x=X(N),r=x>W-60;g+=`<path d="M${x} ${S0}V${Y(tideAt(N).h)}" stroke="var(--ink)" stroke-width="2" stroke-dasharray="3 4"/>`+tx(x+(r?-5:5),S0+10,'Now',r?'text-anchor="end"':'')}
+ g+='<g id="cur"></g>';
+ el.innerHTML=g;geo={d,W,G,S0,Ht};
+ el.setAttribute('aria-label','Time of day. '+list.filter(a=>!d.a[a].none).map(a=>`${NAME[a]} ${num(d.a[a])} out of 10${a==='camp'?'':', '+span(d.a[a].x,d.a[a].y)}`).join('. '));
+ if(cur!=null&&(cur<d.t0||cur>=end))cur=null;readout()}
+function readout(){
+ const{d,W,G,Ht}=geo;if(cur==null){$('read').textContent='Slide along the chart to see any time.';$('cur').innerHTML='';$('scene').setAttribute('aria-valuetext','No time chosen');return}
+ const q=tideAt(cur),h=d.hr[Math.max(0,Math.min(23,Math.round((cur-d.t0)/H)))],x=G+(cur-d.t0)/D*(W-G);
+ const s=`Tide ${m1(q.h)} ${q.up?'rising':'falling'}`+(h.wind!=null?`, wind ${kn(h.wind)} ${dn(h.wdir)}`:'')+(h.sea!=null?`, swell ${m1(h.sea)}`:'');
+ $('read').innerHTML=`<b>${tm(cur)}</b> ${s}`;$('cur').innerHTML=`<path d="M${x} 4V${Ht-20}" stroke="#fff" stroke-width="5"/><path d="M${x} 4V${Ht-20}" stroke="var(--red)" stroke-width="2"/>`;
+ $('scene').setAttribute('aria-valuetext',tm(cur)+'. '+s);$('scene').setAttribute('aria-valuenow',Math.round((cur-d.t0)/6e4))}
+const seek=t=>{cur=Math.max(geo.d.t0,Math.min(geo.d.t0+D-6e4,Math.round(t/3e5)*3e5));readout()};
+const seekX=e=>{const r=$('scene').getBoundingClientRect();seek(geo.d.t0+(e.clientX-r.left-geo.G)/(geo.W-geo.G)*D)};
+$('scene').onpointerdown=e=>{if(geo){try{$('scene').setPointerCapture(e.pointerId)}catch{}seekX(e)}};
+$('scene').onpointermove=e=>{if(geo&&(e.buttons||e.pointerType==='mouse'))seekX(e)};
+$('scene').onkeydown=e=>{const k={ArrowRight:1,ArrowUp:1,ArrowLeft:-1,ArrowDown:-1}[e.key];if(k){e.preventDefault();seek((cur??geo.d.t0+12*H)+k*H/2)}};
+$('pick').onclick=e=>{const b=e.target.closest('button');if(!b)return;only=only===b.dataset.a?null:b.dataset.a;$('pick').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.a===only));if(DAYS[sel])scene(DAYS[sel])};
 function bars(id,F,f,g,top,step,lab){const el=$(id),W=el.clientWidth,H0=176,b=H0-24,n=F.length;if(!n||!W)return;top=Math.max(top,...F.map(x=>(g?g(x):f(x))?.[1]||0));const Y=v=>b-v/top*(b-18),cw=(W-22)/n,bw=Math.min(20,cw*.55);el.setAttribute('viewBox',`0 0 ${W} ${H0}`);let s='';
  for(let v=0;v<=top;v+=step)s+=`<line x1="22" x2="${W}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="0" y="${Y(v)+4}">${v}</text>`;
  F.forEach((x,i)=>{const r=f(x),q=g&&g(x),cx=22+cw*(i+.5);if(!r)return;if(q)s+=`<path d="M${cx} ${Y(q[1])}V${Y(r[1])}M${cx-5} ${Y(q[1])}h10" stroke="var(--soft)" stroke-width="2"/>`;

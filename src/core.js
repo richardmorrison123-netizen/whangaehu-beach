@@ -96,7 +96,7 @@ function world(fc,EX){
   camp(a,b,d){const c=cond(a,b);if(!c)return null;const L=LIMITS.camp,rain=vals('rain',a,b).reduce((x,y)=>x+y,0),n=min(vals('temp',d.ss,d.sr+D));
    return{s:clamp(5-steps(c.gust,L.gust,L.gustOff)-steps(rain,L.rain,L.rainOff)-(n!=null&&n<L.coldNight?1:0)),stop:stopAll(c),why:`Gusts to ${kn(c.gust)}, ${rain<.2?'dry':Math.round(rain*10)/10+' mm rain'}${n!=null?', night low '+Math.round(n)+'°':''}`}}};
  function day(t0,N){
-  const d={t0,...sun(t0),moon:moon(t0),a:{},w:{surf:[],fish:[],beach:[]}},put=(a,l)=>{const left=l.filter(q=>q.y>N+15*6e4),pool=left.length?left:l;const v=q=>q.s==null?-2:q.stop?-1:q.s,mid=q=>{const m=(q.x+q.y)/2;return(m>d.sr&&m<d.ss?.1:0)+(q.hrs||0)*10};d.a[a]=pool.length?{...pool.reduce((p,q)=>v(q)+mid(q)>v(p)+mid(p)?q:p),over:!left.length}:{s:null,none:1}};
+  const d={t0,...sun(t0),moon:moon(t0),a:{},all:{},w:{surf:[],fish:[],beach:[]}},put=(a,l)=>{const left=l.filter(q=>q.y>N+15*6e4),pool=left.length?left:l;d.all[a]=pool;const v=q=>q.s==null?-2:q.stop?-1:q.s,mid=q=>{const m=(q.x+q.y)/2;return(m>d.sr&&m<d.ss?.1:0)+(q.hrs||0)*10};d.a[a]=pool.length?{...pool.reduce((p,q)=>v(q)+mid(q)>v(p)+mid(p)?q:p),over:!left.length}:{s:null,none:1}};
   const sf=[],fi=[];EX.forEach((e,i)=>{const p=EX[i-1];if(e.t<t0-D||e.t>t0+2*D||!p||!e.k)return;
    const m=(e.t+p.t)/2;if(m-H>=d.sr-6e4&&m+H<=d.ss+6e4){d.w.surf.push([m-H,m+H]);const c=cond(m-H,m+H);sf.push({x:m-H,y:m+H,s:null,...(c&&S.surf(c))})}
    if(e.t>=t0&&e.t<t0+D){const x=e.t-2*H,y=e.t+H,c=cond(x,y);d.w.beach.push([x,y]);fi.push({x,y,s:null,...(c&&S.beach(c,e.t,d))})}});
@@ -108,6 +108,7 @@ function world(fc,EX){
   // Boat fishing: 2 h either side of low tide, 8 am to 6 pm. A rating only, the family decides at the beach.
   const lw=EX.filter(e=>!e.k&&e.t>t0-3*H&&e.t<t0+D+3*H).map(e=>[Math.max(e.t-2*H,t0+8*H),Math.min(e.t+2*H,t0+18*H)]).filter(x=>x[1]-x[0]>=H/4);
   d.w.fish=lw;put('fish',lw.map(([x,y])=>{const c=cond(x,y),hrs=(y-x)/H;return{x,y,hrs,c,s:null,...(c&&S.fish(c,hrs))}}));
+  d.hr=[...Array(24).keys()].map(i=>({t:t0+i*H,...by[t0+i*H]}));
   const r=(k,...f)=>{const a=vals(k,t0,t0+D-H),b=[k,...f].flatMap(x=>vals(x,t0,t0+D-H));return a.length>=12?[min(b),max(a)]:null};
   d.v={sea:r('sea','seaLo','swell'),wind:r('wind'),gust:r('gust'),temp:r('temp'),uv:by[t0+13*H]?.uv==null?null:max(vals('uv',t0,t0+D)),sst:max(vals('sst',t0+12*H,t0+13*H)),rain:r('rain')?vals('rain',t0,t0+D-H).reduce((x,y)=>x+y,0):null,code:max(vals('code',t0+8*H,t0+18*H)),noon:by[t0+13*H]};
   return d}
