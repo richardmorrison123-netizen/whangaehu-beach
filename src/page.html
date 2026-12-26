@@ -1,18 +1,18 @@
 <!DOCTYPE html>
 <html lang="en-NZ"><head><meta charset="utf-8">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#12343f">
 <title>Whangaehu Beach today</title>
-<meta name="claude:search" content="A phone-sized beach conditions app for Whangaehu Beach. It rates surfing, boating, surfcasting, swimming, diving and camping from 1 to 10 for each day, over a day chart of tide, daylight, wind and swell, with the wind, sea, tide and low tide launch window behind each rating. Bright yellow sky, teal sea. Also known as a surf report, fishing forecast, tide chart or beach dashboard.">
+<meta name="claude:search" content="A phone-sized beach conditions app for Whangaehu Beach. It rates surfing, boating, surfcasting, swimming, diving and camping from 1 to 10 for each day, over a day chart of tide, daylight, wind and swell, with the wind, sea, tide and low tide launch window behind each rating. Dark night-blue sky, teal sea. Also known as a surf report, fishing forecast, tide chart or beach dashboard.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Whangaehu">
-<meta name="theme-color" content="#ffc93c">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
 <style>
-:root{color-scheme:light dark;
---sky:light-dark(#ffc93c,#12343f);--night:light-dark(#f2a62b,#0a222b);
---sea:light-dark(#00707c,#005a66);--deep:light-dark(#004e59,#003e48);
---bg:light-dark(#ffffff,#07191f);--ink:light-dark(#0b2a31,#eef7f5);--soft:light-dark(#4a6268,#a3bcc0);--line:light-dark(#d5dfe0,#21414a);
---red:light-dark(#c4162f,#ff6b78);--fish:light-dark(#00707c,#4cc3cb);--bar:light-dark(#47585d,#b4c4c8);--track:light-dark(#e3eaea,#1a3942)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:dark;background:#07191f;
+--sky:#12343f;--night:#0a222b;
+--sea:#005a66;--deep:#003e48;
+--bg:#07191f;--ink:#eef7f5;--soft:#a3bcc0;--line:#21414a;
+--red:#ff6b78;--fish:#4cc3cb;--bar:#b4c4c8;--track:#1a3942}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3,.n{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:700;line-height:1.05;margin:0}
@@ -32,7 +32,7 @@ h1{font-size:clamp(38px,10vw,56px);margin-top:16px}
 #scene text{font:600 13px Barlow,system-ui,sans-serif;fill:var(--ink)}
 #scene .t{fill:#fff}#scene .v{fill:var(--bg)}
 /* Ratings: --c is the number, --i the number on the chosen day, --b the bars */
-.q-g{--c:light-dark(#2b5f3b,#93c29c);--i:light-dark(#93c29c,#2b5f3b);--b:light-dark(#6a9f7a,#93c29c)}.q-b{--c:light-dark(#2c4c80,#94b4da);--i:light-dark(#94b4da,#2c4c80);--b:light-dark(#6f93bf,#94b4da)}.q-y{--c:light-dark(#6a4f00,#dcc484);--i:light-dark(#dcc484,#6a4f00);--b:light-dark(#cfae58,#dcc484)}.q-r{--c:light-dark(#8c2a2f,#dd9491);--i:light-dark(#dd9491,#8c2a2f);--b:light-dark(#c27672,#dd9491)}
+.q-g{--c:#93c29c;--i:#2b5f3b;--b:#93c29c}.q-b{--c:#94b4da;--i:#2c4c80;--b:#94b4da}.q-y{--c:#dcc484;--i:#6a4f00;--b:#dcc484}.q-r{--c:#dd9491;--i:#8c2a2f;--b:#dd9491}
 .q{color:var(--c,inherit)}#days .q{color:color-mix(in srgb,var(--c,currentColor) 70%,var(--ink))}#days [aria-pressed=true] .q{color:var(--i,inherit)}
 #days{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x proximity;padding:12px 18px 0;max-width:1000px;margin:auto;scrollbar-width:none}
 #days button{flex:none;scroll-snap-align:center;width:74px;min-height:76px;border:0;border-radius:10px;background:var(--night);color:var(--ink);font:600 14px/1.25 Barlow,system-ui,sans-serif;padding:8px 4px;cursor:pointer}
