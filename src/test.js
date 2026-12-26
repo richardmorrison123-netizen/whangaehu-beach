@@ -1,0 +1,8 @@
+const fs=require('fs'),core=fs.readFileSync(__dirname+'/core.js','utf8');
+const c=new Function(core+';return{tides,sun,moon,newMoon,world,P,H,D,tm,readOpenMeteo,combine}')();
+const html=fs.readFileSync(__dirname+'/../index.html','utf8'),EX=c.tides(html.match(/id="tides">([^<]*)/)[1]);
+for(const s of['2026-12-26','2026-12-31','2027-01-07','2027-07-01','2029-12-30']){const t=c.P(s+'T00:00'),u=c.sun(t);console.log(s,EX.filter(e=>e.t>=t&&e.t<t+c.D).map(e=>(e.k?'H':'L')+c.tm(e.t)+' '+e.h.toFixed(1)).join(', '),'| sun',c.tm(u.sr),c.tm(u.ss),c.moon(t).name,c.moon(t).pts)}
+let bad=0;for(let i=1;i<EX.length;i++)if(EX[i].k===EX[i-1].k)bad++;console.log('non-alternating tides',bad,'moon pts Jan 5-10',[5,6,7,8,9,10].map(x=>c.moon(c.P('2027-01-'+String(x).padStart(2,0)+'T00:00')).pts).join());
+const mk=(s,v)=>{const t=c.P(s+'T00:00'),rows=[];for(let i=-72;i<48;i++)rows.push({t:t+i*c.H,rain:0,code:3,temp:18,seaLo:1,sst:17,...v});return c.world({rows},EX).day(t,t-1)};
+let d=mk('2027-01-04',{swell:1,per:14,sdir:180,wind:18,wdir:180,gust:31,sea:2.9});console.log('4 Jan surf (want 3, 11:48-13:48)',d.a.surf.s,c.tm(d.a.surf.x),c.tm(d.a.surf.y),'fish stop:',d.a.fish.stop);
+d=mk('2026-12-27',{swell:1.2,per:9,sdir:180,wind:8,wdir:112,gust:18,sea:1.3});console.log('27 Dec fish (want 3, 19:12-22:12)',d.a.fish.s,c.tm(d.a.fish.x),c.tm(d.a.fish.y),'launch',c.tm(d.boat[0].x),c.tm(d.boat[0].y),JSON.stringify(d.boat[0].c));
