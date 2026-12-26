@@ -11,7 +11,7 @@
 --sky:light-dark(#ffc93c,#12343f);--night:light-dark(#f2a62b,#0a222b);
 --sea:light-dark(#00707c,#005a66);--deep:light-dark(#004e59,#003e48);
 --bg:light-dark(#ffffff,#07191f);--ink:light-dark(#0b2a31,#eef7f5);--soft:light-dark(#4a6268,#a3bcc0);--line:light-dark(#d5dfe0,#21414a);
---red:light-dark(#c4162f,#ff6b78);--fish:light-dark(#00707c,#4cc3cb);--surf:var(--red);--swim:light-dark(#1f55c0,#8fb4ff);--dive:light-dark(#5b3a9e,#c3a6ff);--camp:light-dark(#7a4310,#e3b27c);--beach:light-dark(#47585d,#b4c4c8);--track:light-dark(#e3eaea,#1a3942)}
+--red:light-dark(#c4162f,#ff6b78);--fish:light-dark(#00707c,#4cc3cb);--bar:light-dark(#47585d,#b4c4c8);--track:light-dark(#e3eaea,#1a3942)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
@@ -26,6 +26,9 @@ h1{font-size:clamp(38px,10vw,56px);margin-top:16px}
 #scene{display:block;width:100%;height:470px;margin-top:6px;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:crosshair}#scene:focus-visible{outline:3px solid var(--red);outline-offset:-3px}#read{margin:8px 0 0;font-size:clamp(12.5px,3.55vw,15px);min-height:1.5em;white-space:nowrap}
 #scene text{font:600 13px Barlow,system-ui,sans-serif;fill:var(--ink)}
 #scene .t{fill:#fff}#scene .v{fill:var(--bg)}
+/* Ratings: --c is the number, --i the number on the chosen day, --b the bars */
+.q-g{--c:light-dark(#2b5f3b,#93c29c);--i:light-dark(#93c29c,#2b5f3b);--b:light-dark(#6a9f7a,#93c29c)}.q-b{--c:light-dark(#2c4c80,#94b4da);--i:light-dark(#94b4da,#2c4c80);--b:light-dark(#6f93bf,#94b4da)}.q-y{--c:light-dark(#6a4f00,#dcc484);--i:light-dark(#dcc484,#6a4f00);--b:light-dark(#cfae58,#dcc484)}.q-r{--c:light-dark(#8c2a2f,#dd9491);--i:light-dark(#dd9491,#8c2a2f);--b:light-dark(#c27672,#dd9491)}
+.q{color:var(--c,inherit)}#days .q{color:color-mix(in srgb,var(--c,currentColor) 70%,var(--ink))}#days [aria-pressed=true] .q{color:var(--i,inherit)}
 #days{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x proximity;padding:12px 18px 0;max-width:1000px;margin:auto;scrollbar-width:none}
 #days button{flex:none;scroll-snap-align:center;width:74px;min-height:76px;border:0;border-radius:10px;background:var(--night);color:var(--ink);font:600 14px/1.25 Barlow,system-ui,sans-serif;padding:8px 4px;cursor:pointer}
 #days button b{display:block;font:700 24px/1.1 "Barlow Condensed",sans-serif}
@@ -36,7 +39,7 @@ h2{font-size:32px;margin-bottom:6px}
 .a h3{line-height:1}.beach h3{font-size:19px;font-weight:600}.beach .n{font-size:22px}
 .a{display:grid;grid-template-columns:76px 1fr auto;gap:2px 12px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
 .a h3{font-size:24px}.a .n{font-size:28px;min-width:28px;text-align:right}
-.p{display:grid;grid-template-columns:repeat(10,1fr);gap:3px}.p i{height:14px;border-radius:3px;background:var(--track)}i.s{background:var(--red)!important}i.f{background:var(--fish)!important}.p i.on{background:var(--c)}
+.p{display:grid;grid-template-columns:repeat(10,1fr);gap:3px}.p i{height:14px;border-radius:3px;background:var(--track)}.p i.on,.m div i{background:var(--b)}
 .a p{grid-column:2/-1;margin:2px 0 0;color:var(--soft);font-size:15px}.a p b{color:var(--ink);font-weight:600}.a p .r{color:var(--red)}
 dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:18px 20px;margin:14px 0 0}
 dt{color:var(--soft);font-size:14px}dd{margin:0}dd .n{font-size:27px;display:block}dd small{font-size:14px;color:var(--soft)}
@@ -65,7 +68,7 @@ a{color:inherit}
 <section><h2>Swell and wind ahead</h2><div class="two"><div><h3 id="hs">Highest swell</h3><svg class="c" id="cs" role="img" aria-label="Highest swell by day"></svg></div><div><h3 id="hw">Highest wind</h3><svg class="c" id="cw" role="img" aria-label="Wind and gusts by day"></svg></div></div></section>
 <section id="info"><h2>More information</h2>
 <details><summary>Safety</summary><p>These are a guide, not a safety clearance. Check for MetService warnings, which this app cannot see, and look at the water before anyone goes in or launches. Dive with a buddy, one up and one down.</p></details>
-<details><summary>How the ratings work</summary><p>Each rating runs from 1 to 10 and covers the best window of the day for that activity. The app does not pick for you. The limits in these sections are in metres and knots.</p></details>
+<details><summary>How the ratings work</summary><p>Each rating runs from 1 to 10 and covers the best window of the day for that activity. The app does not pick for you. Green is 8 to 10, blue is 6 or 7, yellow is 4 or 5 and red is 1 to 3. The limits in these sections are in metres and knots.</p></details>
 <details><summary>Surf</summary><ul><li>Best around half tide on the incoming, with an east or south swell. The app uses 1 hour either side.</li><li>1.2 to 1.8 m of swell rates highest, and a period of 11 seconds or more adds to it.</li><li>A period under 7 seconds, wind that is not offshore, or swell from elsewhere brings it down.</li></ul></details>
 <details><summary>Boat</summary><ul><li>Fishing from the boat, 2 hours either side of low tide, between 8 am and 6 pm, for launching off the beach.</li><li>Starts at 10. It drops by 2, 4 or 6 as wind passes 10, 15 and 20 knots or gusts pass 15, 20 and 25, and again as swell passes 1.0, 1.5 and 2.0 m.</li><li>A window under 4 hours takes off 2, and under 2 hours takes off 4. If there are two windows, the longer one is rated.</li><li>The launch call is yours.</li></ul></details>
 <details><summary>Swim</summary><ul><li>Starts at 10.</li><li>Air under 22, 19 or 16° takes off 1, 2 or 4. So does sea temperature under 19, 17 or 15°, and wind above 10, 15 or 20 knots.</li><li>Swell above 0.5 m takes off 2, and above 1.0 m takes off 4.</li></ul></details>
