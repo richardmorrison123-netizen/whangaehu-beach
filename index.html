@@ -39,7 +39,6 @@ h2{font-size:32px;margin-bottom:6px}
 .a h3{font-size:24px}.a .n{font-size:28px;min-width:28px;text-align:right}
 .p{display:grid;grid-template-columns:repeat(10,1fr);gap:3px}.p i{height:14px;border-radius:3px;background:var(--track)}i.s{background:var(--red)!important}i.f{background:var(--fish)!important}.p i.on{background:var(--c)}
 .a p{grid-column:2/-1;margin:2px 0 0;color:var(--soft);font-size:15px}.a p b{color:var(--ink);font-weight:600}.a p .r{color:var(--red)}
-.safe{margin:16px 0 0;font-weight:500}
 dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:18px 20px;margin:14px 0 0}
 dt{color:var(--soft);font-size:14px}dd{margin:0}dd .n{font-size:27px;display:block}dd small{font-size:14px;color:var(--soft)}
 .r{color:var(--red)}
@@ -60,12 +59,12 @@ a{color:inherit}
 <svg id="scene" role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="1439" aria-valuenow="720"></svg></header>
 <div class="sea"><div id="days" role="group" aria-label="Choose a day"></div></div>
 <main class="w" id="main">
-<section><h2 id="sh">Ratings</h2><div id="acts"></div>
-<p class="safe">These are a guide, not a safety clearance. Check for MetService warnings, which this app cannot see, and look at the water before anyone goes in or launches. Dive with a buddy, one up and one down.</p></section>
+<section><h2 id="sh">Ratings</h2><div id="acts"></div></section>
 <section><h2 id="ch">Conditions</h2><dl id="cond"></dl></section>
 <section><h2>Boat and surf ahead</h2><div id="mirror" class="m"></div></section>
 <section><h2>Swell and wind ahead</h2><div class="two"><div><h3 id="hs">Highest swell</h3><svg class="c" id="cs" role="img" aria-label="Highest swell by day"></svg></div><div><h3 id="hw">Highest wind</h3><svg class="c" id="cw" role="img" aria-label="Wind and gusts by day"></svg></div></div></section>
 <section id="info"><h2>More information</h2>
+<details><summary>Safety</summary><p>These are a guide, not a safety clearance. Check for MetService warnings, which this app cannot see, and look at the water before anyone goes in or launches. Dive with a buddy, one up and one down.</p></details>
 <details><summary>How the ratings work</summary><p>Each rating runs from 1 to 10 and covers the best window of the day for that activity. The app does not pick for you. The limits in these sections are in metres and knots.</p></details>
 <details><summary>Surf</summary><ul><li>Best around half tide on the incoming, with an east or south swell. The app uses 1 hour either side.</li><li>1.2 to 1.8 m of swell rates highest, and a period of 11 seconds or more adds to it.</li><li>A period under 7 seconds, wind that is not offshore, or swell from elsewhere brings it down.</li></ul></details>
 <details><summary>Boat</summary><ul><li>Fishing from the boat, 2 hours either side of low tide, between 8 am and 6 pm, for launching off the beach.</li><li>Starts at 10. It drops by 2, 4 or 6 as wind passes 10, 15 and 20 knots or gusts pass 15, 20 and 25, and again as swell passes 1.0, 1.5 and 2.0 m.</li><li>A window under 4 hours takes off 2, and under 2 hours takes off 4. If there are two windows, the longer one is rated.</li><li>The launch call is yours.</li></ul></details>
